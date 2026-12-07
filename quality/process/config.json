@@ -1,5 +1,5 @@
 {
- "comment": "Fusion Canyon's Process page config and maps file, from Git Crafter templates/process (v4.1.0). Seven library maps; each step reads its metric from this repo's Quality page, so steps on dropped tabs are dropped. Keys: Git Crafter actions/pages/action.yml; maps: pages/maps/README.md.",
+ "comment": "Fusion Canyon's Process page config and maps file (Bastion actions/pages/action.yml; maps: pages/maps/README.md), engine v7.2.0. Seven library maps; each step reads its metric from this repo's Quality page. Contribute drops its deploy step: the Quality page has no pages tab. Triage keeps its card step: a feature is a card on the Fusion Canyon board, project 8. v7's Process tabs are build, ci and testing; the Claude tabs are on the Quality page.",
  "repos": [
   "fusion-canyon"
  ],
@@ -20,12 +20,7 @@
    }
   },
   {
-   "use": "triage",
-   "steps": {
-    "card": {
-     "drop": true
-    }
-   }
+   "use": "triage"
   },
   {
    "use": "document"
@@ -49,9 +44,7 @@
  "tabs": [
   "build",
   "ci",
-  "testing",
-  "claude",
-  "tokens"
+  "testing"
  ],
  "heading": "Fusion Canyon",
  "collector": "Git Crafter actions/pages",

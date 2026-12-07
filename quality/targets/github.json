@@ -1,0 +1,9 @@
+[
+ {
+  "id": "issues.open_bugs",
+  "params": {
+   "comment": "project_title names the board the projects tab and the triage map's card step read: Fusion Canyon, org project 8.",
+   "project_title": "Fusion Canyon"
+  }
+ }
+]

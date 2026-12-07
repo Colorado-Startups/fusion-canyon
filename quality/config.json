@@ -1,22 +1,49 @@
 {
- "comment": "Fusion Canyon's Quality, Speed and Consumption config, from Git Crafter templates/quality (v4.1.0). Dropped: design, usability and deploy (the repo serves no site) and projects (no board). Keys: Git Crafter quality/CONFIG.md.",
+ "comment": "Fusion Canyon's Quality, Speed and Consumption config (Bastion quality/CONFIG.md), engine v7.2.0, from templates/quality. v7 maps the tabs onto GitHub's (templates/quality/README.md, From v6 to v7): tests moved to actions and code, tools to dependabot, and security split into security, dependabot and scanning. Projects reads the Fusion Canyon board, org project 8 (params.project_title in targets/github.json). Credits comes from the compute-crafter pack and the six Claude tabs from the Claudius pack, each pinned at a full commit SHA and named as [id, Name] pairs because actions/pages reads this list before it checks the packs out. Dropped: pages (the scored site tab; the corridor map is a static copy).",
  "tabs": [
   "code",
   "documentation",
   "issues",
   "pull-requests",
+  "discussions",
   "actions",
-  "tests",
+  "projects",
   "security",
+  "dependabot",
+  "scanning",
   "insights",
   "settings",
-  "claude",
-  "claude-settings",
-  "desktop-app",
-  "blockers",
-  "tokens",
-  "instructions",
-  "credits",
-  "tools"
+  [
+   "credits",
+   "Credits"
+  ],
+  [
+   "claude",
+   "Claude"
+  ],
+  [
+   "claude-settings",
+   "Claude settings"
+  ],
+  [
+   "desktop-app",
+   "Claude desktop app"
+  ],
+  [
+   "blockers",
+   "Blockers"
+  ],
+  [
+   "tokens",
+   "Tokens"
+  ],
+  [
+   "instructions",
+   "Instructions"
+  ]
+ ],
+ "packs": [
+  "Colorado-Startups/claudius@a6f07b1b6987e29e37169682fd46f5714b77608a",
+  "SoulCraft-Org/compute-crafter@1a61a98297af903cf56d17d90303020cfcf60705"
  ]
 }

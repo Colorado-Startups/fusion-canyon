@@ -1,10 +1,10 @@
 name: pages
 
-# Git Crafter's pages for this repo (Git Crafter templates/ci/README.md): the Process page and the Quality, Speed and
-# Consumption page, built by Git Crafter's actions/pages from the two starter configs and published to GitHub Pages.
-# Copy this file to .github/workflows/pages.yml. Keep the pin a full commit SHA with its version comment, such as # v4.0.0; Dependabot's
-# github-actions entry bumps it with ci.yml's. A pull request builds the pages and runs the docs.unmapped gate, so its
-# trigger lists the doc globs; only a push to main publishes.
+# Bastion's pages for this repo (SoulCraft-Org/bastion templates/ci/README.md, v7.2.0): the Process page and the
+# Quality, Speed and Consumption page, built by Bastion's actions/pages and published to GitHub Pages at
+# https://colorado-startups.github.io/fusion-canyon/, with the corridor map at /map/. Dependabot bumps the pin with
+# ci.yml's. A pull request builds the pages and runs the docs.unmapped gate, so its trigger lists the doc globs; only
+# a push to main publishes.
 on:
   push:
     branches: [main]
@@ -48,7 +48,7 @@ jobs:
         with:
           node-version: 26
 
-      - uses: SoulCraft-Org/bastion/actions/pages@2967fa33452f5801caef9a85808e05cc89e286b1 # v4.1.0
+      - uses: SoulCraft-Org/bastion/actions/pages@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
         with:
           pages: process quality
           config: quality/process/config.json
