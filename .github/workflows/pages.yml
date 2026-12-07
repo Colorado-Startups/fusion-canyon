@@ -48,7 +48,7 @@ jobs:
         with:
           node-version: 26
 
-      - uses: SoulCraft-Org/git-crafter/actions/pages@2967fa33452f5801caef9a85808e05cc89e286b1 # v4.1.0
+      - uses: SoulCraft-Org/bastion/actions/pages@2967fa33452f5801caef9a85808e05cc89e286b1 # v4.1.0
         with:
           pages: process quality
           config: quality/process/config.json
