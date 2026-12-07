@@ -2,8 +2,14 @@
  {
   "id": "issues.open_bugs",
   "params": {
-   "comment": "project_title names the board the projects tab and the triage map's card step read: Fusion Canyon, org project 8.",
-   "project_title": "Fusion Canyon"
+   "comment": "project_title names the board the projects tab and the triage map's card step read: Fusion Canyon, org project 8. project_columns lists its Status options in board order; the last is done and the one before it in progress (Bastion quality/collectors/github/github.mjs).",
+   "project_title": "Fusion Canyon",
+   "project_columns": [
+    "Ideas",
+    "Next",
+    "Doing",
+    "Done"
+   ]
   }
  }
 ]
