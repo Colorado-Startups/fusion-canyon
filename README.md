@@ -10,6 +10,26 @@ Brand: [Colorado Startups brand guide](https://colorado-startups.github.io/brand
 
 **Status:** the site for `fusioncanyon.co` is being built. The owner set the tagline, "Build for fusion.", the mark and the palette on 2026-11-16. The plan is [`00_project_system/site_spec.md`](00_project_system/site_spec.md).
 
+## Architecture and workflow
+
+```mermaid
+flowchart LR
+  Plan["00_project_system/ (site_spec.md, tasks.md)"] --> Sources["02_substance/ (sourced facts, 2026-09-22)"]
+  Sources --> Vision["03_deliverables/fusion_canyon_vision.html"]
+  Sources --> Map["03_deliverables/map/ (GeoJSON corridor and MapLibre)"]
+  Vision --> Pages["GitHub Pages (Quality, Process, /map/)"]
+  Map --> Pages
+  Lint["tools/voice_lint.py and quality/"] -.-> Pages
+```
+
+| Component | Purpose | Key files and commands |
+|---|---|---|
+| `00_project_system/` | Site specification and work queue for `fusioncanyon.co` | `00_project_system/site_spec.md`, `00_project_system/tasks.md` |
+| `02_substance/` | Sourced fact records with one row and one link per claim | `02_substance/sources_2026-09-22.md` |
+| `03_deliverables/` | Vision HTML page and GeoJSON corridor map (13 sites) | `03_deliverables/fusion_canyon_vision.html`, `03_deliverables/map/fusion_canyon_corridor.geojson` |
+| `docs/`, root docs | Project context, governance, contributing, and kept pages | `project_context.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md` |
+| `quality/`, `tools/` | Quality and Process page config and CI Markdown voice lint | `quality/config.json`, `python3 -I tools/voice_lint.py` |
+
 | Start here | What it is |
 |---|---|
 | [`03_deliverables/fusion_canyon_vision.html`](03_deliverables/fusion_canyon_vision.html) | The vision page: what operates today, what opens next, and what is honestly far off |
