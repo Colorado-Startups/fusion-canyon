@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "name": "Fusion Canyon corridor",
  "license": "CC0-1.0",
- "sources_checked": "2026-11-16",
+ "sources_checked": "2026-12-10",
  "note": "Coordinates from the US Census Geocoder and TIGERweb, USGS (GNIS and NWIS) and EIA, never from OpenStreetMap.",
  "features": [
   {
@@ -271,8 +271,8 @@
    "properties": {
     "name": "Corridor boundary (proposed)",
     "category": "Boundary",
-    "note": "The loop US-287, CO-14, CO-257 and US-34 close: 113 sq mi, 1.19 times Silicon Valley's US-101 and I-280 loop (95 sq mi), both measured from Census road lines on 2026-11-15 by the Colorado Startups site. A proposal, not a legal line.",
-    "source_url": "https://github.com/Colorado-Startups/coloradostartups.org/blob/37232431f9bab6a2a3cb2e09701642f40b446187/data/geo/README.md",
+    "note": "The loop US-287, CO-14, I-25, CO-392, CO-257 and US-34 close: 81 sq mi, 0.85 times Silicon Valley's US-101 and I-280 loop (95 sq mi), measured from Census road lines (coloradostartups.org commit 032238c1). A proposal, not a legal line.",
+    "source_url": "https://github.com/Colorado-Startups/website/blob/032238c185707b151e566e0430f29c73b5cc8f1b/data/geo/README.md",
     "coord_source": "census_tigerweb",
     "coord_detail": "TIGERweb Transportation layers 2, 6 and 8, traced by scripts/geo/build.mjs in Colorado-Startups/coloradostartups.org at 37232431f9bab6a2a3cb2e09701642f40b446187"
    },
@@ -365,72 +365,60 @@
        40.47972
       ],
       [
-       -104.90767,
-       40.47998
+       -104.9074,
+       40.47999
       ],
       [
-       -104.90755,
-       40.48525
+       -104.92643,
+       40.47945
       ],
       [
-       -104.90786,
-       40.50457
+       -104.94168,
+       40.47928
       ],
       [
-       -104.9077,
-       40.50903
+       -104.96339,
+       40.47944
       ],
       [
-       -104.90802,
-       40.52285
+       -104.99171,
+       40.47941
       ],
       [
-       -104.90806,
-       40.53752
+       -104.9915,
+       40.50857
       ],
       [
-       -104.9078,
-       40.55064
+       -104.99243,
+       40.52773
       ],
       [
-       -104.9079,
-       40.57038
+       -104.99306,
+       40.53073
       ],
       [
-       -104.90768,
-       40.58155
+       -105.00034,
+       40.55557
       ],
       [
-       -104.92671,
-       40.58155
+       -105.00091,
+       40.55833
       ],
       [
-       -104.94372,
-       40.58094
+       -105.00123,
+       40.56197
       ],
       [
-       -104.95099,
-       40.58089
-      ],
-      [
-       -104.96761,
-       40.58103
-      ],
-      [
-       -104.97145,
-       40.58128
-      ],
-      [
-       -104.97945,
-       40.58103
+       -105.00109,
+       40.58119
       ],
       [
        -105.02638,
        40.58139
       ],
       [
-       -105.0389,
-       40.58083
+       -105.03677,
+       40.58086
       ],
       [
        -105.04108,

@@ -190,7 +190,7 @@ describe("Worker /mcp and /media/*", () => {
     const metricsOut = await callTool("get_metrics", {});
     expect(metricsOut.region.activity.rank).toBe(3);
 
-    const regionIn = await callTool("region_info", { lat: 40.5, lon: -104.99 });
+    const regionIn = await callTool("region_info", { lat: 40.53, lon: -105.02 });
     expect(regionIn.inside_loop).toBe(true);
     const regionOut = await callTool("region_info", { lat: 39.78, lon: -104.86 });
     expect(regionOut.inside_loop).toBe(false);

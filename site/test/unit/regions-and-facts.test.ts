@@ -41,8 +41,8 @@ describe("regions and facts", () => {
 
   it("checks point-in-polygon for the corridor loop", () => {
     const boundary = corridorBoundary();
-    // Fort Collins / Timnath center inside the US-287 / CO-14 / CO-257 / US-34 loop
-    expect(insideLoop([-104.99, 40.50], boundary.ring)).toBe(true);
+    // Fort Collins Harmony/Ziegler inside the tightened 81 sq mi loop
+    expect(insideLoop([-105.02, 40.53], boundary.ring)).toBe(true);
     // Denver (Xcimer) is far south outside the loop
     expect(insideLoop([-104.86843, 39.78257], boundary.ring)).toBe(false);
   });

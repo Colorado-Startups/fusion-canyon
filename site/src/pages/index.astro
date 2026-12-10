@@ -13,6 +13,9 @@ const rawhide = fact("rawhide-capacity");
 const grid = fact("grid-power-today");
 const pop = fact("core-population");
 const missingCount = SUPPLY_CHAIN.filter((l) => l.status !== "present").length;
+const maxLoopSqMi = Math.max(region.geography.areaSqMi, SILICON_VALLEY_LOOP_SQ_MI, 1);
+const fcLoopBarWidth = Math.round((region.geography.areaSqMi / maxLoopSqMi) * 210);
+const svLoopBarWidth = Math.round((SILICON_VALLEY_LOOP_SQ_MI / maxLoopSqMi) * 210);
 ---
 <Base title="Fusion Canyon | Build for fusion." description={DESCRIPTION}>
   <section class="hero-panel" aria-labelledby="hero-title">
@@ -91,7 +94,7 @@ const missingCount = SUPPLY_CHAIN.filter((l) => l.status !== "present").length;
           {region.geography.vsSiliconValley}x Silicon Valley's {SILICON_VALLEY_LOOP_SQ_MI} sq mi US-101 and I-280 loop,
           spanning {region.geography.spanMi} miles across Fort Collins, Loveland, and Windsor.
         </p>
-        <svg class="svg-frame" viewBox="0 0 520 220" role="img" aria-label="Map preview comparing Fusion Canyon's 113 square mile road loop against Silicon Valley's 95 square mile loop">
+        <svg class="svg-frame" viewBox="0 0 520 220" role="img" aria-label={`Map preview comparing Fusion Canyon's ${region.geography.areaSqMi} square mile road loop against Silicon Valley's ${SILICON_VALLEY_LOOP_SQ_MI} square mile loop`}>
           <rect width="520" height="220" fill="#F2F4F8"></rect>
           <rect x="24" y="28" width="220" height="164" rx="10" fill="#FFFFFF" stroke="#6675A9"></rect>
           <path d="M55 60 L195 60 L215 162 L75 162 Z" fill="#FEF0E9" stroke="#001970" stroke-width="2.5"></path>
@@ -101,14 +104,14 @@ const missingCount = SUPPLY_CHAIN.filter((l) => l.status !== "present").length;
           <text x="135" y="116" font-family="monospace" font-size="11" fill="#001970">Windsor</text>
           <circle cx="88" cy="148" r="5" fill="#9A4901"></circle>
           <text x="100" y="152" font-family="monospace" font-size="11" fill="#001970">Loveland</text>
-          <text x="134" y="48" text-anchor="middle" font-family="monospace" font-size="10" fill="#9A4901">US-287 / CO-14 / CO-257 / US-34</text>
+          <text x="134" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#9A4901">{region.geography.roads.join(" / ")}</text>
 
           <g transform="translate(268, 36)">
             <text x="0" y="18" font-family="monospace" font-size="12" fill="#001970" font-weight="700">LOOP AREA COMPARISON</text>
             <text x="0" y="54" font-family="monospace" font-size="11" fill="#001970">Fusion Canyon ({region.geography.areaSqMi} sq mi)</text>
-            <rect x="0" y="64" width="210" height="20" rx="4" fill="#FF9B5A" stroke="#001970"></rect>
+            <rect x="0" y="64" width={fcLoopBarWidth} height="20" rx="4" fill="#FF9B5A" stroke="#001970"></rect>
             <text x="0" y="112" font-family="monospace" font-size="11" fill="#384C8F">Silicon Valley ({SILICON_VALLEY_LOOP_SQ_MI} sq mi)</text>
-            <rect x="0" y="122" width={Math.round((SILICON_VALLEY_LOOP_SQ_MI / Math.max(region.geography.areaSqMi, 1)) * 210)} height="20" rx="4" fill="#6675A9"></rect>
+            <rect x="0" y="122" width={svLoopBarWidth} height="20" rx="4" fill="#6675A9"></rect>
             <text x="0" y="168" font-family="monospace" font-size="11" fill="#9A4901">Ratio: {region.geography.vsSiliconValley}x</text>
           </g>
         </svg>

@@ -19,7 +19,7 @@ describe("built HTML pages DOM", () => {
     expect(text).toContain("#3 of 6");
     expect(text).toContain("Fort Collins, Loveland, Windsor");
     expect(text).toContain("Greeley and Evans are out.");
-    expect(text).toContain("113 sq mi");
+    expect(text).toContain("81 sq mi");
     expect(doc.querySelector("video source[src='/media/fusion.mp4']")).not.toBeNull();
   });
 

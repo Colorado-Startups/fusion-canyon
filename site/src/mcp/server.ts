@@ -321,7 +321,7 @@ export function buildServer(data: OpenData): McpServer {
     "region_info",
     {
       title: "Get Fusion Canyon region and boundary loop",
-      description: "Return core cities (Fort Collins, Loveland, Windsor), excluded towns (Greeley, Evans), loop roads (US-287, CO-14, CO-257, US-34), and optional lat/lon inside-loop check.",
+      description: "Return core cities (Fort Collins, Loveland, Windsor), excluded towns (Greeley, Evans), loop roads (US-287, CO-14, I-25, CO-392, CO-257, US-34), and optional lat/lon inside-loop check.",
       inputSchema: z.object({
         lat: z.number().min(-90).max(90).optional(),
         lon: z.number().min(-180).max(180).optional(),

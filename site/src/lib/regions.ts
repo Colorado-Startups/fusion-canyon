@@ -72,10 +72,10 @@ export function loadFusionCanyonRegion(): {
   if (!fc) throw new Error(`data/cs-regions.json is missing ${REGION_ID}`);
   const nearby = (fc.nearby ?? []).filter((t) => !DROPPED_SET.has(t));
   const geography: CsRegionGeography = fc.geography ?? {
-    areaSqMi: 113,
+    areaSqMi: 81,
     spanMi: 16.7,
-    vsSiliconValley: 1.19,
-    roads: ["US-287", "CO-14", "CO-257", "US-34"],
+    vsSiliconValley: 0.85,
+    roads: ["US-287", "CO-14", "I-25", "CO-392", "CO-257", "US-34"],
   };
   return {
     id: fc.id,
