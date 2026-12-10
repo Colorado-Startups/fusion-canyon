@@ -1,0 +1,18 @@
+---
+// Interactive MapLibre GL JS container: loads MapLibre, OpenFreeMap, and Mapterhorn only on click.
+---
+<div class="band">
+  <div style="display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;">
+    <button type="button" class="button" data-live-press aria-controls="live-map">Open the live map</button>
+    <button type="button" class="button button--secondary" data-live-fit hidden>Fit corridor loop</button>
+    <button type="button" class="button button--secondary" data-live-terrain aria-pressed="false" hidden>3D terrain</button>
+    <a class="button button--secondary" href="#sites">Jump to site list</a>
+  </div>
+  <p class="mono" data-live-status role="status" style="margin-top:var(--s-3);color:var(--c-text-dim);"></p>
+  <div class="live-map-box" id="live-map" data-live-map role="region" aria-label="Interactive corridor map" hidden></div>
+</div>
+<script>
+  document.querySelector("[data-live-press]")?.addEventListener("click", () => {
+    import("./map-live.client").then((m) => m.openLiveMap(document));
+  });
+</script>

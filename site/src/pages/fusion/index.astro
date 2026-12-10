@@ -1,0 +1,115 @@
+---
+import Base from "../../layouts/Base.astro";
+import { fact, SUPPLY_CHAIN, TIMELINE } from "../../lib/facts";
+
+const grid = fact("grid-power-today");
+const shots = fact("shots-per-day");
+const pulse = fact("pulse-ratio-years");
+const ratio = fact("aleph-vs-rawhide");
+const aleph = fact("aleph-peak-power");
+const atlas = fact("atlas-cost");
+const rawhide = fact("rawhide-capacity");
+const dist = fact("photon-mountain-dist");
+---
+<Base
+  title="Laser Fusion & Gaps | Fusion Canyon"
+  description="How laser-driven inertial fusion works, why 864,000 shots per day creates a manufacturing gap, and how Fusion Canyon and Photon Mountain fit together."
+>
+  <p class="eyebrow">Laser fusion &amp; supply chain</p>
+  <h1>{grid.claim}</h1>
+  <p>
+    That single absence anchors the entire corridor. Building toward commercial laser fusion requires firing intense
+    pulses ten times a second and feeding every shot a precision target.
+  </p>
+
+  <section class="band card card--mist" aria-labelledby="shot-heading">
+    <p class="eyebrow">Fire one shot</p>
+    <h2 id="shot-heading">From a 30 femtosecond pulse to 864,000 targets a day</h2>
+    <div class="grid-3" style="margin-bottom:var(--s-4);">
+      <div class="card">
+        <p class="kpi-num">{ratio.value}</p>
+        <p class="kpi-label">{ratio.label}</p>
+        <p style="margin-top:var(--s-2);">{ratio.note}</p>
+      </div>
+      <div class="card">
+        <p class="kpi-num">{pulse.value}</p>
+        <p class="kpi-label">{pulse.label}</p>
+        <p style="margin-top:var(--s-2);">{pulse.note}</p>
+      </div>
+      <div class="card">
+        <p class="kpi-num">{shots.value}</p>
+        <p class="kpi-label">{shots.label}</p>
+        <p style="margin-top:var(--s-2);">{shots.note}</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;">
+      <button type="button" class="button" data-fire-shot hidden>Fire one shot</button>
+      <p class="mono" data-shot-readout role="status" style="margin:0;">
+        Baseline: {aleph.value} at ALEPH (30 fs, 3.3 Hz burst) vs {atlas.value} ATLAS targeting 10 Hz ({shots.value} shots/day).
+      </p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="chain-heading">
+    <p class="eyebrow">Six links, four open</p>
+    <h2 id="chain-heading">The laser fusion supply chain</h2>
+    <div class="grid-2">
+      {SUPPLY_CHAIN.map((link) => (
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s-2);">
+            <span class="mono" style="font-weight:700;">Link {link.step}</span>
+            <span class={link.status === "present" ? "badge" : "badge badge--mist"}>{link.status}</span>
+          </div>
+          <h3>{link.name}</h3>
+          <p style="margin:0;">{link.detail}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="clocks-heading">
+    <p class="eyebrow">Three clocks</p>
+    <h2 id="clocks-heading">Operating today, opening 2026 to 2030, and horizon</h2>
+    <p>
+      Substantial completion targeted December 2026 is never written as operating. {rawhide.claim}
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Clock</th>
+            <th>Milestone</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TIMELINE.map((ev) => (
+            <tr>
+              <td class="mono">{ev.date}</td>
+              <td><span class="badge badge--mist">{ev.clock}</span></td>
+              <td><strong>{ev.title}</strong></td>
+              <td>
+                {ev.detail} <a href={ev.sourceUrl}>Source</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band card card--navy" aria-labelledby="pair-heading">
+    <p class="eyebrow">Two Front Range corridors</p>
+    <h2 id="pair-heading">Fusion Canyon and Photon Mountain ({dist.value} apart on I-25)</h2>
+    <p>
+      {dist.claim} <a href="https://photonmountain.co">Photon Mountain</a> (Boulder, Golden, Arvada, Denver) builds photonic chips,
+      sensors, and metrology; Fusion Canyon builds high-power lasers, target supply chains, and grid-scale energy options.
+    </p>
+    <p style="margin:0;">
+      Shared instrument: the laser. Shared constraint: electricity.
+    </p>
+  </section>
+
+  <script is:inline src="/js/shot.js" defer></script>
+</Base>

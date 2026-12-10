@@ -1,0 +1,94 @@
+---
+import LiveMap from "../../components/LiveMap.astro";
+import Base from "../../layouts/Base.astro";
+import { fact } from "../../lib/facts";
+import { corridorBoundary, corridorSites } from "../../lib/map";
+import { loadFusionCanyonRegion, SILICON_VALLEY_LOOP_SQ_MI } from "../../lib/regions";
+
+const region = loadFusionCanyonRegion();
+const boundary = corridorBoundary();
+const sites = corridorSites();
+const elev = fact("fort-collins-elev");
+---
+<Base
+  title="Corridor Map | Fusion Canyon"
+  description="Interactive MapLibre corridor map, schematic elevation profile, road-loop area comparison, and 13 sourced sites across Fort Collins, Loveland, and Windsor."
+>
+  <p class="eyebrow">Map &amp; corridor boundary</p>
+  <h1>Fusion Canyon corridor map</h1>
+  <p>
+    {region.geography.areaSqMi} sq mi inside the road loop <strong>{region.geography.roads.join(", ")}</strong>{" "}
+    ({region.geography.vsSiliconValley}x Silicon Valley's {SILICON_VALLEY_LOOP_SQ_MI} sq mi loop). Greeley and Evans are excluded.
+    Click <strong>Open the live map</strong> below to load MapLibre GL JS with OpenFreeMap tiles and Mapterhorn relief.
+  </p>
+
+  <LiveMap />
+
+  <section class="band grid-2" aria-labelledby="schematic-heading">
+    <div class="card">
+      <p class="eyebrow">Schematic profile</p>
+      <h2 id="schematic-heading">Named for the canyon, built on the plain</h2>
+      <p>{elev.claim}</p>
+      <svg class="svg-frame" viewBox="0 0 600 220" role="img" aria-label="West-to-east elevation profile from Cameron Pass at 10,276 ft through Poudre Canyon mouth at 5,220 ft to Fort Collins at 5,003 ft and Windsor">
+        <rect width="600" height="220" fill="#F2F4F8"></rect>
+        <path d="M0 175 L55 120 L105 42 L160 112 L215 80 L270 132 L345 142 L440 150 L600 158 L600 220 L0 220 Z" fill="#FEF0E9"></path>
+        <path d="M0 175 L55 120 L105 42 L160 112 L215 80 L270 132 L345 142 L440 150 L600 158" fill="none" stroke="#9A4901" stroke-width="2.5"></path>
+        <circle cx="105" cy="42" r="5" fill="#9A4901"></circle>
+        <circle cx="270" cy="132" r="5" fill="#0568A4"></circle>
+        <circle cx="345" cy="142" r="6" fill="#001970"></circle>
+        <circle cx="440" cy="150" r="5" fill="#001970"></circle>
+        <text x="105" y="30" text-anchor="middle" font-family="monospace" font-size="11" fill="#9A4901">10,276 ft Cameron Pass</text>
+        <text x="270" y="118" text-anchor="middle" font-family="monospace" font-size="11" fill="#0568A4">5,220 ft Canyon Mouth</text>
+        <text x="345" y="176" text-anchor="middle" font-family="monospace" font-size="11" fill="#001970">5,003 ft Fort Collins</text>
+        <text x="455" y="176" text-anchor="middle" font-family="monospace" font-size="11" fill="#001970">Windsor</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Boundary provenance</p>
+      <h2>{boundary.name}</h2>
+      <p>{boundary.note}</p>
+      <p class="mono" style="font-size:0.8125rem;color:var(--c-text-dim);">{boundary.coordDetail}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--s-3);">
+        <a class="button button--secondary" href="/data/map.geojson">Download map.geojson (CC0)</a>
+        <a class="button button--secondary" href={boundary.sourceUrl}>TIGERweb road-loop method</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sites" aria-labelledby="sites-heading">
+    <p class="eyebrow">Accessible site list ({sites.length} pins)</p>
+    <h2 id="sites-heading">Every mapped site with coordinates and primary source</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th>Category</th>
+            <th>Town</th>
+            <th>Coordinates</th>
+            <th>Provenance &amp; note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sites.map((s) => (
+            <tr>
+              <td>
+                <strong>{s.name}</strong>
+                {s.address && <div class="mono" style="font-size:0.8rem;color:var(--c-text-dim);">{s.address}</div>}
+              </td>
+              <td><span class="badge badge--mist">{s.category}</span></td>
+              <td>{s.town}</td>
+              <td class="mono">{s.lat.toFixed(5)} N, {Math.abs(s.lon).toFixed(5)} W</td>
+              <td>
+                <p style="margin:0 0 var(--s-1);">{s.note}</p>
+                <span class="mono" style="font-size:0.8rem;color:var(--c-text-dim);">{s.coordSource}</span> &middot;{" "}
+                <a href={s.sourceUrl}>Source</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,46 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://fusioncanyon.co/.well-known/api-catalog",
+      "item": [
+        { "href": "https://fusioncanyon.co/mcp" },
+        { "href": "https://fusioncanyon.co/data/index.json" }
+      ],
+      "service-doc": [
+        { "href": "https://fusioncanyon.co/llms.txt", "type": "text/plain" },
+        { "href": "https://fusioncanyon.co/ai/", "type": "text/html" }
+      ],
+      "service-meta": [
+        { "href": "https://fusioncanyon.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" },
+        { "href": "https://fusioncanyon.co/.well-known/ai-catalog.json", "type": "application/ai-catalog+json" }
+      ]
+    },
+    {
+      "anchor": "https://fusioncanyon.co/mcp",
+      "service-doc": [
+        { "href": "https://fusioncanyon.co/llms.txt", "type": "text/plain" }
+      ],
+      "service-meta": [
+        { "href": "https://fusioncanyon.co/.well-known/mcp/server-card.json", "type": "application/mcp-server-card+json" }
+      ]
+    },
+    {
+      "anchor": "https://fusioncanyon.co/data/index.json",
+      "service-desc": [
+        { "href": "https://fusioncanyon.co/data/facts.json", "type": "application/json" },
+        { "href": "https://fusioncanyon.co/data/orgs.json", "type": "application/json" },
+        { "href": "https://fusioncanyon.co/data/timeline.json", "type": "application/json" },
+        { "href": "https://fusioncanyon.co/data/supply-chain.json", "type": "application/json" },
+        { "href": "https://fusioncanyon.co/data/metrics.json", "type": "application/json" },
+        { "href": "https://fusioncanyon.co/data/region.json", "type": "application/json" },
+        { "href": "https://fusioncanyon.co/data/map.geojson", "type": "application/geo+json" }
+      ],
+      "service-meta": [
+        { "href": "https://fusioncanyon.co/data/catalog.json", "type": "application/json" }
+      ],
+      "service-doc": [
+        { "href": "https://fusioncanyon.co/llms.txt", "type": "text/plain" }
+      ]
+    }
+  ]
+}

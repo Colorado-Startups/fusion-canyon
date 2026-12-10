@@ -1,0 +1,10 @@
+---
+const { id, label, text } = Astro.props as { id: string; label?: string; text: string };
+---
+<div class="snippet-box">
+  <div class="snippet-head">
+    <span class="mono">{label ?? "Command or URL"}</span>
+    <button type="button" class="button button--secondary" data-copy={id} hidden>Copy</button>
+  </div>
+  <pre><code id={id}>{text}</code></pre>
+</div>

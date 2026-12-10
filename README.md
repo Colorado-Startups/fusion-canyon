@@ -29,6 +29,7 @@ flowchart LR
 | `03_deliverables/` | Vision HTML page and GeoJSON corridor map (13 sites) | `03_deliverables/fusion_canyon_vision.html`, `03_deliverables/map/fusion_canyon_corridor.geojson` |
 | `docs/`, root docs | Project context, governance, contributing, and kept pages | `project_context.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md` |
 | `quality/`, `tools/` | Quality and Process page config and CI Markdown voice lint | `quality/config.json`, `python3 -I tools/voice_lint.py` |
+| `site/`, `data/` | Astro 7 site for `fusioncanyon.co` and Cloudflare Worker (`/mcp`, `/media/*`) | `site/wrangler.jsonc`, `npm run check && npm run build && npm test` |
 
 | Start here | What it is |
 |---|---|
@@ -66,6 +67,7 @@ Third-party material keeps its own terms.
 |---|---|---|
 | Linked pages and the names of companies, universities and agencies | `02_substance/`, `03_deliverables/` | Each belongs to its owner. The links and facts are listed for reference; CC0 does not cover the linked works |
 | Files adapted from Git Crafter templates: `quality/`, `.github/`, `tools/voice_lint.py`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md` | listed | [Apache-2.0](https://github.com/SoulCraft-Org/git-crafter/blob/main/LICENSE), from SoulCraft-Org/git-crafter |
+| Brand v5.0.0-rc.3 social card and Fort Collins image (`fusion-canyon-social.jpg`, `fortcollins.jpg`, and `fusion.{mp4,webm}`) | `site/public/art/`, `site/public/media/` | Derived from photo by Charles Willgren ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)); crests and seal are CC0 1.0 |
 
 The vision page loads Archivo and DM Mono from Google Fonts (SIL OFL 1.1) at view time; the repo holds no font files or images as of 2026-11-15.
 Its map data, `03_deliverables/map/fusion_canyon_corridor.geojson`, is Colorado Startups' own work under CC0. Its pins come from the US Census Geocoder, USGS GNIS, EIA or the owner. Its boundary is traced from US Census TIGERweb road lines. The basemap tiles load at view time from OpenFreeMap (OpenMapTiles, OpenStreetMap) and terrain from Mapterhorn, each credited on the map.

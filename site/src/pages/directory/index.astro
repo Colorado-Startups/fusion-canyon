@@ -1,0 +1,71 @@
+---
+import Base from "../../layouts/Base.astro";
+import { directoryOrgs } from "../../lib/orgs";
+import { loadFusionCanyonRegion } from "../../lib/regions";
+
+const region = loadFusionCanyonRegion();
+const orgs = directoryOrgs();
+const coreOrgs = orgs.filter((o) => o.kind !== "ecosystem_resource");
+const ecosystemOrgs = orgs.filter((o) => o.kind === "ecosystem_resource");
+---
+<Base
+  title="Directory | Fusion Canyon"
+  description="Laser facilities, supply chain companies, energy infrastructure, and Colorado Startups resources across Fort Collins, Loveland, and Windsor."
+>
+  <p class="eyebrow">Corridor directory</p>
+  <h1>Who builds in Fusion Canyon</h1>
+  <p>
+    Core corridor cities: <strong>{region.cities.join(", ")}</strong>. Nearby towns: {region.nearby.join(", ")}.{" "}
+    Greeley and Evans are excluded per the 2026-11-16 corridor scope.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-6);">
+    <a class="button" href="https://github.com/Colorado-Startups/fusion-canyon/blob/main/CONTRIBUTING.md">Add your organisation</a>
+    <a class="button button--secondary" href="/data/orgs.json">orgs.json</a>
+    <a class="button button--secondary" href="/data/orgs.csv">orgs.csv</a>
+  </div>
+
+  <section class="band" aria-labelledby="core-orgs-heading">
+    <p class="eyebrow">Verified corridor &amp; supply-chain roster ({coreOrgs.length})</p>
+    <h2 id="core-orgs-heading">Laser facilities, supply chain, institutions, and energy sites</h2>
+    <div class="grid-2">
+      {coreOrgs.map((o) => (
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:var(--s-2);flex-wrap:wrap;margin-bottom:var(--s-2);">
+            <span class="badge badge--mist">{o.kind.replace("_", " ")}</span>
+            <span class="mono" style="font-size:0.8125rem;color:var(--c-text-dim);">{o.town}</span>
+          </div>
+          <h3>{o.name}</h3>
+          <p>{o.summary}</p>
+          <p class="mono" style="margin:0;font-size:0.8125rem;">
+            Status: {o.status} &middot; <a href={o.sourceUrl}>Primary source</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="eco-orgs-heading">
+    <p class="eyebrow">Colorado Startups regional directory ({ecosystemOrgs.length} listed in cs-regions.json)</p>
+    <h2 id="eco-orgs-heading">Regional ecosystem organizations and resources</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Organization</th>
+            <th>Scope</th>
+            <th>Record</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ecosystemOrgs.map((o) => (
+            <tr>
+              <td><strong>{o.name}</strong></td>
+              <td>{o.town}</td>
+              <td><a href={o.sourceUrl}>Listing on coloradostartups.org</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
