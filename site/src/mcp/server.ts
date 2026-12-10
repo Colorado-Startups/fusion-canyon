@@ -117,7 +117,7 @@ const missing = (what: string, listTool: string) => ({
 });
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKC");
-const words = (s: string) => norm(s).match(/[\p{L}\p{N}]{2,}/gu) ?? [];
+const words = (s: string) => norm(s).match(/[\p{L}\p{N}]+/gu) ?? [];
 
 const limitSchema = z.int().min(1).max(MCP_MAX).optional().describe(`At most this many items (1 to ${MCP_MAX}, default 10)`);
 const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(120);
@@ -141,18 +141,24 @@ export function buildServer(data: OpenData): McpServer {
       annotations: READ_ONLY,
     },
     async ({ query, limit }) => {
+      const qNorm = norm(query).trim();
       const q = [...new Set(words(query))];
-      const scoreOf = (haystack: string) => {
+      if (q.length === 0) return text({ query, total: 0, results: [] });
+      const scoreOf = (primary: string, haystack: string) => {
         const tokens = words(haystack);
-        return q.filter((w) => tokens.some((t) => t.startsWith(w))).length;
+        const tokenHits = q.filter((w) => tokens.some((t) => (w.length === 1 ? t === w : t.startsWith(w)))).length;
+        if (tokenHits === 0) return 0;
+        const primaryNorm = norm(primary);
+        const phraseBoost = primaryNorm === qNorm ? 10 : norm(haystack).includes(qNorm) ? 4 : 0;
+        return tokenHits + phraseBoost;
       };
       const results = [
-        ...data.sites.map((s) => ({ type: "site", id: s.id, name: s.name, category: s.category, town: s.town, summary: s.note, sourceUrl: s.sourceUrl, score: scoreOf(`${s.name} ${s.category} ${s.town} ${s.note}`) })),
-        ...data.orgs.map((o) => ({ type: "org", id: o.id, name: o.name, kind: o.kind, town: o.town, summary: o.summary, sourceUrl: o.sourceUrl, score: scoreOf(`${o.name} ${o.kind} ${o.town} ${o.summary}`) })),
-        ...data.facts.map((f) => ({ type: "fact", id: f.id, name: f.label, value: f.value, kind: f.kind, summary: f.claim, sourceUrl: f.sources[0]?.url ?? "", score: scoreOf(`${f.label} ${f.value} ${f.claim} ${f.note}`) })),
-        ...data.timeline.map((t) => ({ type: "timeline", id: t.id, name: t.title, date: t.date, clock: t.clock, summary: t.detail, sourceUrl: t.sourceUrl, score: scoreOf(`${t.title} ${t.date} ${t.detail}`) })),
+        ...data.sites.map((s) => ({ type: "site", id: s.id, name: s.name, category: s.category, town: s.town, summary: s.note, sourceUrl: s.sourceUrl, score: scoreOf(s.name, `${s.name} ${s.category} ${s.town} ${s.note}`) })),
+        ...data.orgs.map((o) => ({ type: "org", id: o.id, name: o.name, kind: o.kind, town: o.town, summary: o.summary, sourceUrl: o.sourceUrl, score: scoreOf(o.name, `${o.name} ${o.kind} ${o.town} ${o.summary}`) })),
+        ...data.facts.map((f) => ({ type: "fact", id: f.id, name: f.label, value: f.value, kind: f.kind, summary: f.claim, sourceUrl: f.sources[0]?.url ?? "", score: scoreOf(f.value, `${f.label} ${f.value} ${f.claim} ${f.note}`) })),
+        ...data.timeline.map((t) => ({ type: "timeline", id: t.id, name: t.title, date: t.date, clock: t.clock, summary: t.detail, sourceUrl: t.sourceUrl, score: scoreOf(t.title, `${t.title} ${t.date} ${t.detail}`) })),
       ]
-        .filter((r) => q.length === 0 || r.score > 0)
+        .filter((r) => r.score > 0)
         .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 
       return text({ query, total: results.length, results: results.slice(0, limit ?? 10) });
@@ -212,7 +218,7 @@ export function buildServer(data: OpenData): McpServer {
     async ({ kind, town, limit }) => {
       const tNorm = town ? norm(town) : "";
       const hits = data.orgs.filter(
-        (o) => (!kind || o.kind === kind) && (!tNorm || norm(o.town).includes(tNorm)),
+        (o) => (!kind || o.kind === kind) && (!tNorm || (o.town !== "Corridor-wide" && norm(o.town).includes(tNorm))),
       );
       return text({ total: hits.length, orgs: hits.slice(0, limit ?? 20) });
     },

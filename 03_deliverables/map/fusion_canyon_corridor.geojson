@@ -274,7 +274,7 @@
     "note": "The loop US-287, CO-14, I-25, CO-392, CO-257 and US-34 close: 81 sq mi, 0.85 times Silicon Valley's US-101 and I-280 loop (95 sq mi), measured from Census road lines (coloradostartups.org commit 032238c1). A proposal, not a legal line.",
     "source_url": "https://github.com/Colorado-Startups/website/blob/032238c185707b151e566e0430f29c73b5cc8f1b/data/geo/README.md",
     "coord_source": "census_tigerweb",
-    "coord_detail": "TIGERweb Transportation layers 2, 6 and 8, traced by scripts/geo/build.mjs in Colorado-Startups/coloradostartups.org at 37232431f9bab6a2a3cb2e09701642f40b446187"
+    "coord_detail": "TIGERweb Transportation layers 2, 6 and 8, traced by scripts/geo/build.mjs in Colorado-Startups/website at 032238c185707b151e566e0430f29c73b5cc8f1b"
    },
    "geometry": {
     "type": "Polygon",

@@ -11,7 +11,8 @@ export interface Env {
 const SITE_HOSTS = ["fusioncanyon.co", "www.fusioncanyon.co"];
 const MAX_BODY_BYTES = 64 * 1024;
 
-let cachedData: Promise<OpenData> | null = null;
+let cachedData: OpenData | null = null;
+let inFlightData: Promise<OpenData> | null = null;
 
 export function securityHeaders(hostname: string, cacheControl = "no-store"): Record<string, string> {
   const headers: Record<string, string> = {
@@ -42,7 +43,8 @@ async function fetchJson(assets: AssetsBinding, path: string): Promise<any> {
 
 function loadOpenData(assets: AssetsBinding | undefined): Promise<OpenData> {
   if (!assets) return Promise.resolve(EMPTY_DATA);
-  cachedData ??= Promise.all([
+  if (cachedData) return Promise.resolve(cachedData);
+  inFlightData ??= Promise.all([
     fetchJson(assets, "facts.json"),
     fetchJson(assets, "orgs.json"),
     fetchJson(assets, "timeline.json"),
@@ -83,7 +85,7 @@ function loadOpenData(assets: AssetsBinding | undefined): Promise<OpenData> {
             ring: poly.geometry.coordinates[0] as [number, number][],
           }
         : null;
-      return {
+      const loaded: OpenData = {
         generated: String(factsDoc.generated ?? ""),
         facts: Array.isArray(factsDoc.facts) ? factsDoc.facts : [],
         orgs: Array.isArray(orgsDoc.orgs) ? orgsDoc.orgs : [],
@@ -94,13 +96,17 @@ function loadOpenData(assets: AssetsBinding | undefined): Promise<OpenData> {
         region: regionDoc ?? null,
         loop,
       };
+      cachedData = loaded;
+      return loaded;
     })
     .catch((err) => {
       console.error(JSON.stringify({ msg: "mcp: open data load failed", err: String(err) }));
-      cachedData = null;
       return EMPTY_DATA;
+    })
+    .finally(() => {
+      inFlightData = null;
     });
-  return cachedData;
+  return inFlightData;
 }
 
 function isAllowedHost(hostname: string): boolean {

@@ -163,6 +163,14 @@ describe("Worker /mcp and /media/*", () => {
     const searchOut = await callTool("search", { query: "ALEPH" });
     expect(searchOut.total).toBeGreaterThan(0);
 
+    const searchZeroW = await callTool("search", { query: "0 W" });
+    expect(searchZeroW.total).toBeGreaterThan(0);
+    expect(searchZeroW.results[0].id).toBe("grid-power-today");
+
+    const searchPunct = await callTool("search", { query: "..." });
+    expect(searchPunct.total).toBe(0);
+    expect(searchPunct.results).toEqual([]);
+
     const sitesOut = await callTool("list_sites", { category: "Operating" });
     expect(sitesOut.total).toBeGreaterThan(0);
 
@@ -171,6 +179,9 @@ describe("Worker /mcp and /media/*", () => {
 
     const orgsOut = await callTool("list_orgs", { kind: "laser_facility" });
     expect(orgsOut.total).toBeGreaterThan(0);
+
+    const windsorOrgs = await callTool("list_orgs", { town: "Windsor" });
+    expect(windsorOrgs.total).toBe(0);
 
     const orgOut = await callTool("get_org", { id: orgsOut.orgs[0].id });
     expect(orgOut.id).toBe(orgsOut.orgs[0].id);
@@ -244,5 +255,20 @@ describe("Worker /mcp and /media/*", () => {
       { ASSETS: createAssetsStub() },
     );
     expect(missing.status).toBe(404);
+
+    for (const traversalPath of [
+      "/media/%2e%2e%2fdata%2ffacts.json",
+      "/media/%252e%252e/data/facts.json",
+      "/media/..%5c..%5cdata/facts.json",
+      "/media/sub/file.mp4",
+      "/media/%ZZ",
+      "/media/foo%00bar.mp4",
+    ]) {
+      const blocked = await worker.fetch(
+        new Request(`https://fusioncanyon.co${traversalPath}`, { method: "GET" }),
+        { ASSETS: createAssetsStub() },
+      );
+      expect(blocked.status, traversalPath).toBe(404);
+    }
   });
 });

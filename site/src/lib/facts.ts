@@ -127,7 +127,7 @@ export const FACTS: readonly Fact[] = [
     value: "10 Hz",
     label: "ATLAS target shot rate",
     kind: "reported",
-    claim: "ATLAS houses at least three multi-petawatt laser systems firing ten times per second (10 Hz); one upgrades ALEPH and two come from Marvel Fusion.",
+    claim: "ATLAS is planned to house at least three multi-petawatt laser systems targeting ten shots per second (10 Hz); one is an ALEPH upgrade and two are planned from Marvel Fusion.",
     note: "Substantial completion targeted December 2026.",
     read: "2026-11-12",
     sources: [

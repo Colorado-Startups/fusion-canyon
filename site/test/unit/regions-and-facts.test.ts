@@ -28,7 +28,7 @@ describe("regions and facts", () => {
     }
   });
 
-  it("excludes dropped towns from map sites and directory orgs", () => {
+  it("excludes dropped towns from map sites and directory orgs and formats ecosystem URLs", () => {
     const sites = corridorSites();
     const orgs = directoryOrgs();
     expect(sites.length).toBe(13);
@@ -36,6 +36,12 @@ describe("regions and facts", () => {
       const re = new RegExp(`\\b${dropped}\\b`, "i");
       for (const s of sites) expect(re.test(s.town)).toBe(false);
       for (const o of orgs) expect(re.test(o.town)).toBe(false);
+    }
+    const eco = orgs.filter((o) => o.kind === "ecosystem_resource");
+    expect(eco.length).toBeGreaterThan(0);
+    for (const o of eco) {
+      expect(o.town).toBe("Corridor-wide");
+      expect(o.sourceUrl).toBe(`https://coloradostartups.org/ecosystem-canvas/?region=fusion-canyon#r-${o.id}`);
     }
   });
 

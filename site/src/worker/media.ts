@@ -61,7 +61,18 @@ export async function handleMedia(
   }
 
   const url = new URL(request.url);
-  if (url.pathname.includes("..") || !url.pathname.startsWith("/media/")) {
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(url.pathname);
+  } catch {
+    return applyHeaders(new Response("Not found.", { status: 404 }), "no-store");
+  }
+  if (
+    decodedPath.includes("..") ||
+    decodedPath.includes("\\") ||
+    decodedPath.includes("\0") ||
+    !/^\/media\/[a-z0-9._-]+$/i.test(decodedPath)
+  ) {
     return applyHeaders(new Response("Not found.", { status: 404 }), "no-store");
   }
   if (!assets) {
@@ -69,7 +80,7 @@ export async function handleMedia(
   }
 
   // Fetch the underlying static asset cleanly without letting ASSETS do partial rewriting before we control headers.
-  const assetReq = new Request(new URL(url.pathname, url.origin), { method: "GET" });
+  const assetReq = new Request(new URL(decodedPath, url.origin), { method: "GET" });
   const assetRes = await assets.fetch(assetReq);
   if (!assetRes.ok) {
     return applyHeaders(new Response("Media not found.", { status: assetRes.status === 404 ? 404 : 502 }), "no-store");
@@ -77,7 +88,7 @@ export async function handleMedia(
 
   const bytes = new Uint8Array(await assetRes.arrayBuffer());
   const total = bytes.byteLength;
-  const contentType = assetRes.headers.get("Content-Type") || mimeTypeFor(url.pathname);
+  const contentType = assetRes.headers.get("Content-Type") || mimeTypeFor(decodedPath);
   const rangeHeader = request.headers.get("Range");
 
   if (!rangeHeader) {
