@@ -49,10 +49,12 @@ describe("_headers, .well-known, robots, and built pages", () => {
     expect(apiCatalog.linkset[0].anchor).toBe("https://fusioncanyon.co/.well-known/api-catalog");
 
     const serverCard = JSON.parse(read("public/.well-known/mcp/server-card.json"));
+    expect(serverCard.description.length).toBeLessThanOrEqual(100);
     expect(serverCard.remotes[0].url).toBe("https://fusioncanyon.co/mcp");
     expect(serverCard.remotes[0].supportedProtocolVersions).toContain("2026-07-28");
 
     const aiCatalog = JSON.parse(read("public/.well-known/ai-catalog.json"));
+    expect(aiCatalog.specVersion).toBe("0.9");
     expect(aiCatalog.entries[0].url).toBe("https://fusioncanyon.co/.well-known/mcp/server-card.json");
   });
 

@@ -3,7 +3,7 @@
   "name": "fusion-canyon-site",
   "account_id": "437b80fdd39fee1c4daab6da32fa5aeb",
   "main": "src/worker.ts",
-  "compatibility_date": "2026-12-09",
+  "compatibility_date": "2026-11-23",
   "compatibility_flags": ["nodejs_compat"],
   "routes": [
     {

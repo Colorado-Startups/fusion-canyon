@@ -3,7 +3,7 @@
   "name": "io.github.Colorado-Startups/fusion-canyon",
   "version": "1.0.0",
   "title": "Fusion Canyon",
-  "description": "Read-only, keyless MCP server for Fusion Canyon (Fort Collins, Loveland and Windsor): laser fusion facilities, supply chain gaps, corridor map sites and sourced facts.",
+  "description": "Read-only, keyless MCP server for Fusion Canyon: laser fusion facilities, map sites, and facts.",
   "websiteUrl": "https://fusioncanyon.co/",
   "repository": {
     "source": "github",

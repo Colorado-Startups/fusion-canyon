@@ -411,7 +411,7 @@ export const FOUR_QUESTIONS: readonly FourQuestion[] = [
     n: 2,
     question: "What opens next, and when?",
     answer:
-      "The $160M ATLAS facility on CSU's Foothills Campus (a CSU and Marvel Fusion partnership) topped out in May 2026 and targets substantial completion in December 2026, with at least three multi-petawatt laser systems firing at 10 Hz.",
+      "The $160M ATLAS facility on CSU's Foothills Campus (a CSU and Marvel Fusion partnership) topped out in May 2026 and targets substantial completion in December 2026, with at least three multi-petawatt laser systems targeting 10 Hz.",
     sources: [
       { label: "CSU topping out", url: "https://source.colostate.edu/csu-tops-out-one-of-worlds-most-advanced-laser-research-facilities-on-track-for-2026-completion/" },
       { label: "Marvel Fusion", url: "https://www.marvelfusion.com/newsroom/marvel-fusion-wins-second-us-department-of-energy-infuse-award" },
