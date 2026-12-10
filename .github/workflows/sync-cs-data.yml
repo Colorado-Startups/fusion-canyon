@@ -1,0 +1,83 @@
+name: sync-cs-data
+
+# Daily sync of Colorado Startups region metadata from coloradostartups.org into data/cs-regions.json.
+on:
+  schedule:
+    - cron: "25 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-cs-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch regions.json
+        id: fetch
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          tmp_raw=$(mktemp)
+          tmp_fmt=$(mktemp)
+          trap 'rm -f "$tmp_raw" "$tmp_fmt"' EXIT
+          curl -fsSL --retry 3 --retry-delay 5 \
+            https://coloradostartups.org/data/regions.json \
+            -o "$tmp_raw"
+          python3 -m json.tool "$tmp_raw" > "$tmp_fmt"
+          test -s "$tmp_fmt"
+          mv "$tmp_fmt" data/cs-regions.json
+          if [ -n "$(git status --porcelain -- data/cs-regions.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update sync PR
+        if: steps.fetch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          open_branch=$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("chore/sync-cs-data-"))] | .[0].headRefName // empty')
+
+          if [ -n "$open_branch" ]; then
+            tmp_new=$(mktemp)
+            cp data/cs-regions.json "$tmp_new"
+            git clean -fd -- data/cs-regions.json
+            git checkout -- data/cs-regions.json 2>/dev/null || true
+            git fetch origin "$open_branch"
+            git checkout -B "$open_branch" "origin/$open_branch"
+            mkdir -p data
+            mv "$tmp_new" data/cs-regions.json
+            if [ -n "$(git status --porcelain -- data/cs-regions.json)" ]; then
+              git add data/cs-regions.json
+              git commit -s -m "chore(data): sync cs-regions.json from coloradostartups.org"
+              git push -u origin "$open_branch"
+            fi
+            exit 0
+          fi
+
+          branch="chore/sync-cs-data-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$branch"
+          git add data/cs-regions.json
+          git commit -s -m "chore(data): sync cs-regions.json from coloradostartups.org"
+          git push -u origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "chore(data): sync cs-regions.json from coloradostartups.org" \
+            --body "Automated daily sync of \`data/cs-regions.json\` from \`https://coloradostartups.org/data/regions.json\`."
