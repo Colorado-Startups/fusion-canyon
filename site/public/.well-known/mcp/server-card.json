@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.Colorado-Startups/fusion-canyon",
+  "version": "1.0.0",
+  "title": "Fusion Canyon",
+  "description": "Read-only, keyless MCP server for Fusion Canyon: laser fusion facilities, map sites, and facts.",
+  "websiteUrl": "https://fusioncanyon.co/",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Colorado-Startups/fusion-canyon"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fusioncanyon.co/mcp",
+      "supportedProtocolVersions": ["2026-07-28", "2025-11-25", "2025-06-18"]
+    }
+  ]
+}

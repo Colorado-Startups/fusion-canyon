@@ -1,0 +1,23 @@
+---
+import { liveLinks } from "../lib/nav";
+
+const links = liveLinks();
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+---
+<header class="site-header">
+  <a class="brand-lockup" href="/">
+    <img class="brand-crest" src="/art/crest-seal-512.png" width="48" height="48" alt="" />
+    <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M1 5 L19 5 L29 59 L11 59 Z" fill="#9A4901"></path>
+      <path d="M63 5 L45 5 L35 59 L53 59 Z" fill="#9A4901"></path>
+      <circle cx="32" cy="47" r="12" fill="#FF9B5A" opacity="0.35"></circle>
+      <circle cx="32" cy="47" r="7" fill="#001970"></circle>
+    </svg>
+    <span>Fusion Canyon</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    {links.map((l) => (
+      <a href={l.href} aria-current={current === l.href ? "page" : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>

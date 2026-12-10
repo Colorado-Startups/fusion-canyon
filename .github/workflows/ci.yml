@@ -1,9 +1,7 @@
 name: ci
 
-# The Git Crafter CI standard (templates/ci/README.md, v7.2.0), called by its repo's new name, SoulCraft-Org/bastion:
-# a reusable workflow does not follow a repo rename, so the old name fails. One short job: the prose voice lint over every
-# Markdown file. It blocks only on em dashes and spaced en dashes; the other checks warn. No standard job, because
-# the repo has no build or test suite. Dependabot's github-actions entry bumps the pin.
+# The Bastion CI standard (templates/ci/README.md, v7.2.0), keeping job id `ci` so `ci / ci-ok` matches the ruleset.
+# Short runs the Markdown voice lint and JSON/dash checks; standard checks, builds, and tests the Astro site and Worker.
 on:
   pull_request:
   push:
@@ -23,6 +21,58 @@ jobs:
       paths: |
         **/*.md
         **/*.html
+        **/*.json
         tools/**
         quality/**
-      short: git ls-files -z '*.md' | xargs -0 python3 -I tools/voice_lint.py
+      short: |
+        python3 -I tools/voice_lint.py --self-test
+        git ls-files -z '*.md' | xargs -0 python3 -I tools/voice_lint.py
+        python3 -I - <<'PY'
+        import json
+        import pathlib
+        import subprocess
+        import sys
+
+        files = subprocess.check_output(["git", "ls-files", "-z"], text=False).split(b"\0")
+        errors = []
+        checked = 0
+
+        for raw in files:
+            if not raw:
+                continue
+            path = pathlib.Path(raw.decode("utf-8"))
+            if not path.is_file():
+                continue
+            suffix = path.suffix.lower()
+            if suffix not in {".md", ".yml", ".yaml", ".json"}:
+                continue
+            checked += 1
+            text = path.read_text(encoding="utf-8")
+            for idx, line in enumerate(text.splitlines(), start=1):
+                if "\u2014" in line:
+                    errors.append(f"{path}:{idx}: contains em dash")
+                if " \u2013 " in line:
+                    errors.append(f"{path}:{idx}: contains spaced en dash")
+            if suffix == ".json":
+                try:
+                    json.loads(text)
+                except ValueError as exc:
+                    errors.append(f"{path}: invalid JSON: {exc}")
+
+        if errors:
+            print("\n".join(errors), file=sys.stderr)
+            sys.exit(1)
+        print(f"OK: {checked} files checked, zero em/spaced-en dashes, valid JSON")
+        PY
+      standard-paths: |
+        site/**
+        data/**
+        02_substance/**
+        03_deliverables/map/**
+        package.json
+        package-lock.json
+        .github/workflows/ci.yml
+      standard: |
+        npm run check
+        npm run build
+        npm test

@@ -1,0 +1,91 @@
+---
+import Base from "../../layouts/Base.astro";
+import { FOUR_QUESTIONS } from "../../lib/facts";
+import { faqNode } from "../../lib/jsonld";
+import { loadAllRegions, loadFusionCanyonRegion } from "../../lib/regions";
+
+const region = loadFusionCanyonRegion();
+const allRegions = loadAllRegions();
+---
+<Base
+  title="About | Fusion Canyon"
+  description="Who builds Fusion Canyon (Colorado Startups and Colorado Compute), regional ranking across six Colorado corridors, licensing, and how to join."
+  jsonld={[faqNode()]}
+>
+  <p class="eyebrow">About the project</p>
+  <h1>Built jointly by Colorado Startups and Colorado Compute</h1>
+  <p>
+    Fusion Canyon maps Northern Colorado's laser fusion corridor across <strong>{region.cities.join(", ")}</strong>.
+    Greeley and Evans were excluded on 2026-11-16 so the loop reflects the Fort Collins, Loveland, and Windsor core.
+  </p>
+
+  <div class="hero-actions" style="margin-bottom:var(--s-6);">
+    <a class="button" href="https://coloradostartups.org/regions/fusion-canyon/">Join the region on coloradostartups.org</a>
+    <a class="button button--secondary" href={region.boardUrl}>Project board</a>
+    <a class="button button--secondary" href={region.repoUrl}>GitHub repository</a>
+  </div>
+
+  <section class="band" aria-labelledby="rank-heading">
+    <p class="eyebrow">Six Colorado Startups regions</p>
+    <h2 id="rank-heading">Fusion Canyon is #{region.activity.rank} of {region.activity.totalRegions}</h2>
+    <p class="mono" style="font-size:0.875rem;color:var(--c-text-dim);">
+      Formula: {region.activity.formula} (as of {region.activity.asOf}).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Region</th>
+            <th>Score</th>
+            <th>Startups</th>
+            <th>Investors</th>
+            <th>Events</th>
+            <th>Resources</th>
+          </tr>
+        </thead>
+        <tbody>
+          {allRegions.map((r) => (
+            <tr style={r.id === region.id ? "background:var(--cs-region-ground);font-weight:700;" : undefined}>
+              <td class="mono">#{r.activity.rank}</td>
+              <td>{r.name}</td>
+              <td class="mono">{r.activity.score}</td>
+              <td class="mono">{r.counts.startups}</td>
+              <td class="mono">{r.counts.investors}</td>
+              <td class="mono">{r.counts.events}</td>
+              <td class="mono">{r.counts.resources}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-heading">
+    <p class="eyebrow">Four core questions</p>
+    <h2 id="faq-heading">Summary answers</h2>
+    <div class="grid-2">
+      {FOUR_QUESTIONS.map((q) => (
+        <article class="card">
+          <h3>{q.n}. {q.question}</h3>
+          <p>{q.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band card" aria-labelledby="license-heading">
+    <p class="eyebrow">Licensing &amp; privacy</p>
+    <h2 id="license-heading">CC0 1.0, 0BSD, and zero tracking</h2>
+    <p>
+      Prose, graphics, and data created by Colorado Startups are dedicated under{" "}
+      <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Code is licensed under{" "}
+      <code>CC0-1.0 OR 0BSD</code>. Third-party trademarks, photos (Charles Willgren, CC BY 2.0), and basemap tiles
+      (OpenFreeMap, OpenMapTiles, OpenStreetMap, Mapterhorn) keep their own licenses.
+    </p>
+    <p style="margin:0;">
+      This site sets no cookies and runs no analytics trackers. Security reports go through{" "}
+      <a href="/.well-known/security.txt">/.well-known/security.txt</a>.
+    </p>
+  </section>
+</Base>

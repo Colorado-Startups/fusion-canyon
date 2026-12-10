@@ -1,0 +1,103 @@
+---
+import Snippet from "../../components/Snippet.astro";
+import Base from "../../layouts/Base.astro";
+import { aiSnippets } from "../../lib/ai";
+import { FOUR_QUESTIONS } from "../../lib/facts";
+import { dataCatalogNode } from "../../lib/jsonld";
+
+const s = aiSnippets(Astro.site!);
+---
+<Base
+  title="AI & MCP | Fusion Canyon"
+  description="Connect Claude, Claude Code, OpenCode, Devin, Zed, Goose, Copilot, Gemini, or Antigravity to Fusion Canyon's free, keyless, read-only MCP server."
+  jsonld={[dataCatalogNode()]}
+>
+  <p class="eyebrow">Keyless &middot; Read-only &middot; 11 tools &middot; CC0 1.0</p>
+  <h1>Use Fusion Canyon with your AI</h1>
+  <div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-4);">
+    <span class="badge">Free</span>
+    <span class="badge badge--mist">No API key</span>
+    <span class="badge badge--mist">Streamable HTTP (2026-07-28 + 2025)</span>
+    <span class="badge badge--mist">11 read-only tools</span>
+  </div>
+  <p>
+    Point any MCP client at <code>{s.mcp}</code>, or paste <a href="/llms.txt">/llms.txt</a> into any chat window.
+  </p>
+
+  <section class="band grid-2" aria-labelledby="endpoint-heading">
+    <div class="card card--mist">
+      <h2 id="endpoint-heading">MCP endpoint</h2>
+      <Snippet id="mcp-url" label="Streamable HTTP URL" text={s.mcp} />
+    </div>
+    <div class="card">
+      <h2>Any chat or discovery file</h2>
+      <Snippet id="llms-url" label="llms.txt" text={s.llms} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="apps-heading">
+    <p class="eyebrow">Supported AI apps</p>
+    <h2 id="apps-heading">Connect across desktop, terminal, and editor clients</h2>
+    <div class="grid-2">
+      {s.apps.map((app) => (
+        <article class="card" id={app.id}>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s-2);margin-bottom:var(--s-2);">
+            <h3 style="margin:0;">{app.name}</h3>
+            <span class="badge badge--mist">{app.effort === "one-command" ? "One command" : "Guided"}</span>
+          </div>
+          {app.command && <Snippet id={`cmd-${app.id}`} label="CLI command" text={app.command} />}
+          {app.steps && (
+            <ol style="margin-top:var(--s-2);">
+              {app.steps.map((step) => <li>{step}</li>)}
+            </ol>
+          )}
+          {app.configJson && (
+            <div style="margin-top:var(--s-3);">
+              <Snippet id={`cfg-${app.id}`} label={app.configLabel ?? "Config JSON"} text={app.configJson} />
+            </div>
+          )}
+          {app.id === "antigravity-gemini" && (
+            <div style="margin-top:var(--s-3);display:grid;gap:var(--s-3);">
+              <Snippet id="cmd-gemini" label="Gemini CLI command" text={s.geminiCliCmd} />
+              <Snippet id="cfg-gemini" label="~/.gemini/settings.json (Gemini CLI)" text={s.geminiSettingsJson} />
+            </div>
+          )}
+          {app.id === "opencode" && (
+            <div style="margin-top:var(--s-3);">
+              <Snippet id="cfg-opencode-v1" label="opencode.json (OpenCode 1)" text={s.opencodeV1Json} />
+            </div>
+          )}
+          <p class="mono" style="margin-top:var(--s-3);margin-bottom:0;font-size:0.8125rem;color:var(--c-text-dim);">
+            {app.note} <a href={app.docsUrl}>Docs</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band grid-2" aria-labelledby="discovery-heading">
+    <div class="card">
+      <h2 id="discovery-heading">Any other app that speaks MCP</h2>
+      <ul>
+        <li>Transport: Streamable HTTP (2026-07-28 with stateless 2025 fallback)</li>
+        <li>Authentication: None required (keyless, read-only)</li>
+        <li>Tools (11): <code>search</code>, <code>list_sites</code>, <code>get_site</code>, <code>list_orgs</code>, <code>get_org</code>, <code>list_facts</code>, <code>get_fact</code>, <code>list_timeline</code>, <code>get_supply_chain</code>, <code>get_metrics</code>, <code>region_info</code></li>
+      </ul>
+      <p class="mono" style="margin:0;font-size:0.8125rem;">
+        Discovery: <a href="/.well-known/api-catalog">api-catalog</a> &middot;{" "}
+        <a href="/.well-known/mcp/server-card.json">server-card.json</a> &middot;{" "}
+        <a href="/.well-known/ai-catalog.json">ai-catalog.json</a> &middot;{" "}
+        <a href="/data/catalog.json">data/catalog.json</a>
+      </p>
+    </div>
+
+    <div class="card card--mist">
+      <h2>Four questions to test the server</h2>
+      <ol style="margin-bottom:0;">
+        {FOUR_QUESTIONS.map((q) => <li>{q.question}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <script is:inline src="/js/copy.js" defer></script>
+</Base>

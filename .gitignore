@@ -1,0 +1,8 @@
+node_modules/
+site/dist/
+site/.astro/
+site/coverage/
+site/.wrangler/
+site/test-results/
+site/playwright-report/
+.DS_Store

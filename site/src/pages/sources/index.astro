@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import { buildDataFiles, mediaType } from "../../lib/data";
+import { DELIBERATELY_NOT_CLAIMED, FACTS, HONESTY_RULES } from "../../lib/facts";
+import { dataCatalogNode } from "../../lib/jsonld";
+
+const files = [...buildDataFiles().keys()];
+---
+<Base
+  title="Sources & Open Data | Fusion Canyon"
+  description="Every verified figure, primary source link, honesty rule, and CC0 open data download behind fusioncanyon.co."
+  jsonld={[dataCatalogNode()]}
+>
+  <p class="eyebrow">Evidence &amp; CC0 downloads</p>
+  <h1>Sources and open data</h1>
+  <p>
+    Every figure on this site traces to a checked record in <code>02_substance/sources_2026-09-22.md</code> or{" "}
+    <code>data/cs-regions.json</code>. All original data ships under CC0 1.0.
+  </p>
+
+  <section class="band" aria-labelledby="downloads-heading">
+    <p class="eyebrow">Open data files (/data/)</p>
+    <h2 id="downloads-heading">Download the open data</h2>
+    <div class="grid-3">
+      {files.map((path) => (
+        <div class="card">
+          <p class="mono" style="font-weight:700;margin-bottom:var(--s-1);">/data/{path}</p>
+          <p class="mono" style="font-size:0.8rem;color:var(--c-text-dim);margin-bottom:var(--s-3);">{mediaType(path)}</p>
+          <a class="button button--secondary" href={`/data/${path}`}>Download {path}</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="facts-heading">
+    <p class="eyebrow">Fact register ({FACTS.length} records)</p>
+    <h2 id="facts-heading">Every figure with its kind, read date, and source</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID &amp; Value</th>
+            <th>Section &amp; Kind</th>
+            <th>Claim &amp; Note</th>
+            <th>Read &amp; Sources</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FACTS.map((f) => (
+            <tr>
+              <td>
+                <div class="mono" style="font-size:0.8rem;color:var(--c-text-dim);">{f.id}</div>
+                <strong style="font-size:1.1rem;">{f.value}</strong>
+                <div>{f.label}</div>
+              </td>
+              <td>
+                <div>{f.section}</div>
+                <span class="badge badge--mist">{f.kind}</span>
+              </td>
+              <td>
+                <p style="margin:0 0 var(--s-1);">{f.claim}</p>
+                <p class="mono" style="margin:0;font-size:0.8rem;color:var(--c-text-dim);">{f.note}</p>
+              </td>
+              <td>
+                <div class="mono" style="font-size:0.8rem;">{f.read}</div>
+                <ul style="margin:0;padding-left:var(--s-4);">
+                  {f.sources.map((s) => (
+                    <li><a href={s.url}>{s.label}</a></li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band grid-2" aria-labelledby="honesty-heading">
+    <div class="card">
+      <p class="eyebrow">Honesty rules</p>
+      <h2 id="honesty-heading">Standing accuracy gates</h2>
+      <ul>
+        {HONESTY_RULES.map((rule) => <li>{rule}</li>)}
+      </ul>
+    </div>
+    <div class="card card--mist">
+      <p class="eyebrow">Excluded on purpose</p>
+      <h2>Deliberately not claimed</h2>
+      <ul>
+        {DELIBERATELY_NOT_CLAIMED.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

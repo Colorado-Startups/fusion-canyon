@@ -1,0 +1,229 @@
+---
+import Base from "../layouts/Base.astro";
+import { fact, FOUR_QUESTIONS, SUPPLY_CHAIN } from "../lib/facts";
+import { DESCRIPTION, TAGLINE } from "../lib/jsonld";
+import { loadFusionCanyonRegion, SILICON_VALLEY_LOOP_SQ_MI } from "../lib/regions";
+
+const region = loadFusionCanyonRegion();
+const aleph = fact("aleph-peak-power");
+const atlas = fact("atlas-cost");
+const rate = fact("atlas-shot-rate");
+const rise = fact("rise-hub-award");
+const rawhide = fact("rawhide-capacity");
+const grid = fact("grid-power-today");
+const pop = fact("core-population");
+const missingCount = SUPPLY_CHAIN.filter((l) => l.status !== "present").length;
+const maxLoopSqMi = Math.max(region.geography.areaSqMi, SILICON_VALLEY_LOOP_SQ_MI, 1);
+const fcLoopBarWidth = Math.round((region.geography.areaSqMi / maxLoopSqMi) * 210);
+const svLoopBarWidth = Math.round((SILICON_VALLEY_LOOP_SQ_MI / maxLoopSqMi) * 210);
+---
+<Base title="Fusion Canyon | Build for fusion." description={DESCRIPTION}>
+  <section class="hero-panel" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Colorado Startups &middot; Northern Colorado</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-3);">
+        <span class="badge">#{region.activity.rank} of {region.activity.totalRegions} regions</span>
+        <span class="badge badge--mist">Score {region.activity.score} ({region.activity.asOf})</span>
+      </div>
+      <h1 id="hero-title">Fusion Canyon</h1>
+      <p class="hero-tagline">{TAGLINE}</p>
+      <p>
+        The laser fusion corridor for <strong>{region.cities.join(", ")}</strong> in Larimer and Weld counties.
+        Named for the canyon, built on the plain.
+      </p>
+      <p class="mono" style="font-size:0.85rem;opacity:0.9;">
+        Core: {region.cities.join(", ")} ({pop.value} residents, 2020 Census). Greeley and Evans are out.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/map/">Explore the live map</a>
+        <a class="button button--secondary" href="/fusion/">Fire one shot</a>
+        <a class="button button--secondary" href="/ai/">Connect AI / MCP</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="/art/crest-512.png"
+        width="280"
+        height="280"
+        alt="Fusion Canyon crest: a phoenix rising in Alpenglow orange and gold inside the Colorado Startups shield"
+      />
+      <svg class="svg-frame" viewBox="0 0 460 150" role="img" aria-label="Canyon walls and four laser beams converging on a plasma core">
+        <rect width="460" height="150" fill="#FFFFFF"></rect>
+        <path d="M0 18 L110 18 L190 150 L0 150 Z" fill="#FEF0E9" stroke="#9A4901" stroke-width="2"></path>
+        <path d="M460 12 L350 12 L270 150 L460 150 Z" fill="#FEF0E9" stroke="#9A4901" stroke-width="2"></path>
+        <g stroke="#001970" stroke-width="1.6" opacity="0.65">
+          <line x1="150" y1="0" x2="230" y2="122"></line>
+          <line x1="190" y1="0" x2="230" y2="122"></line>
+          <line x1="270" y1="0" x2="230" y2="122"></line>
+          <line x1="310" y1="0" x2="230" y2="122"></line>
+        </g>
+        <circle cx="230" cy="122" r="24" fill="#FF9B5A" opacity="0.35"></circle>
+        <circle cx="230" cy="122" r="10" fill="#001970"></circle>
+        <text x="230" y="144" text-anchor="middle" font-family="monospace" font-size="10" fill="#001970">BUILD FOR FUSION</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="tally-heading">
+    <p class="eyebrow">Live regional tally (from cs-regions.json)</p>
+    <h2 id="tally-heading">4-way corridor pulse and road loop scale</h2>
+    <div class="grid-4" style="margin-bottom:var(--s-5);">
+      <div class="card card--mist">
+        <p class="kpi-num">{region.counts.startups}</p>
+        <p class="kpi-label">Startups</p>
+      </div>
+      <div class="card card--mist">
+        <p class="kpi-num">{region.counts.investors}</p>
+        <p class="kpi-label">Investors</p>
+      </div>
+      <div class="card card--mist">
+        <p class="kpi-num">{region.counts.events}</p>
+        <p class="kpi-label">Upcoming events</p>
+      </div>
+      <div class="card card--mist">
+        <p class="kpi-num">{region.counts.resources}</p>
+        <p class="kpi-label">Non-investor resources</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <p class="eyebrow">Corridor loop</p>
+        <h3>{region.geography.areaSqMi} sq mi inside {region.geography.roads.join(", ")}</h3>
+        <p>
+          {region.geography.vsSiliconValley}x Silicon Valley's {SILICON_VALLEY_LOOP_SQ_MI} sq mi US-101 and I-280 loop,
+          spanning {region.geography.spanMi} miles across Fort Collins, Loveland, and Windsor.
+        </p>
+        <svg class="svg-frame" viewBox="0 0 520 220" role="img" aria-label={`Map preview comparing Fusion Canyon's ${region.geography.areaSqMi} square mile road loop against Silicon Valley's ${SILICON_VALLEY_LOOP_SQ_MI} square mile loop`}>
+          <rect width="520" height="220" fill="#F2F4F8"></rect>
+          <rect x="24" y="28" width="220" height="164" rx="10" fill="#FFFFFF" stroke="#6675A9"></rect>
+          <path d="M55 60 L195 60 L215 162 L75 162 Z" fill="#FEF0E9" stroke="#001970" stroke-width="2.5"></path>
+          <circle cx="88" cy="78" r="6" fill="#001970"></circle>
+          <text x="100" y="82" font-family="monospace" font-size="11" fill="#001970">Fort Collins</text>
+          <circle cx="192" cy="112" r="5" fill="#9A4901"></circle>
+          <text x="135" y="116" font-family="monospace" font-size="11" fill="#001970">Windsor</text>
+          <circle cx="88" cy="148" r="5" fill="#9A4901"></circle>
+          <text x="100" y="152" font-family="monospace" font-size="11" fill="#001970">Loveland</text>
+          <text x="134" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#9A4901">{region.geography.roads.join(" / ")}</text>
+
+          <g transform="translate(268, 36)">
+            <text x="0" y="18" font-family="monospace" font-size="12" fill="#001970" font-weight="700">LOOP AREA COMPARISON</text>
+            <text x="0" y="54" font-family="monospace" font-size="11" fill="#001970">Fusion Canyon ({region.geography.areaSqMi} sq mi)</text>
+            <rect x="0" y="64" width={fcLoopBarWidth} height="20" rx="4" fill="#FF9B5A" stroke="#001970"></rect>
+            <text x="0" y="112" font-family="monospace" font-size="11" fill="#384C8F">Silicon Valley ({SILICON_VALLEY_LOOP_SQ_MI} sq mi)</text>
+            <rect x="0" y="122" width={svLoopBarWidth} height="20" rx="4" fill="#6675A9"></rect>
+            <text x="0" y="168" font-family="monospace" font-size="11" fill="#9A4901">Ratio: {region.geography.vsSiliconValley}x</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Canyon to plain</p>
+        <h3>River light loop and phoenix crest</h3>
+        <figure class="media-frame" data-loop>
+          <video muted loop playsinline preload="none" poster="/art/fortcollins.jpg" width="640" height="320" aria-hidden="true">
+            <source src="/media/fusion.webm" type="video/webm" />
+            <source src="/media/fusion.mp4" type="video/mp4" />
+          </video>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.8125rem;color:var(--c-text-dim);">
+              Fort Collins river light loop via /media/ (AI-made LTX-2.5).
+            </span>
+            <button type="button" class="button button--secondary" data-loop-toggle hidden>Play the loop</button>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="kpis-heading">
+    <p class="eyebrow">Sourced anchor figures</p>
+    <h2 id="kpis-heading">What operates today, what opens next, and the grid gap</h2>
+    <div class="grid-3">
+      <div class="card">
+        <p class="kpi-num">{aleph.value}</p>
+        <p class="kpi-label">{aleph.label}</p>
+        <p style="margin-top:var(--s-2);">{aleph.note}</p>
+        <a href={aleph.sources[0]?.url}>Source: {aleph.sources[0]?.label}</a>
+      </div>
+      <div class="card">
+        <p class="kpi-num">{atlas.value}</p>
+        <p class="kpi-label">{atlas.label}</p>
+        <p style="margin-top:var(--s-2);">{atlas.note}</p>
+        <a href={atlas.sources[0]?.url}>Source: {atlas.sources[0]?.label}</a>
+      </div>
+      <div class="card">
+        <p class="kpi-num">{rate.value}</p>
+        <p class="kpi-label">{rate.label}</p>
+        <p style="margin-top:var(--s-2);">{rate.note}</p>
+        <a href={rate.sources[0]?.url}>Source: {rate.sources[0]?.label}</a>
+      </div>
+      <div class="card">
+        <p class="kpi-num">{rise.value}</p>
+        <p class="kpi-label">{rise.label}</p>
+        <p style="margin-top:var(--s-2);">{rise.note}</p>
+        <a href={rise.sources[0]?.url}>Source: {rise.sources[0]?.label}</a>
+      </div>
+      <div class="card">
+        <p class="kpi-num">{rawhide.value}</p>
+        <p class="kpi-label">{rawhide.label}</p>
+        <p style="margin-top:var(--s-2);">{rawhide.note}</p>
+        <a href={rawhide.sources[0]?.url}>Source: {rawhide.sources[0]?.label}</a>
+      </div>
+      <div class="card card--navy">
+        <p class="kpi-num" style="color:var(--cs-region-fill);">{grid.value}</p>
+        <p class="kpi-label" style="color:var(--cs-light);">{grid.label}</p>
+        <p style="margin-top:var(--s-2);">{grid.claim} {missingCount} of {SUPPLY_CHAIN.length} supply chain links remain open.</p>
+        <a href="/fusion/">Inspect the supply chain</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="questions-heading">
+    <p class="eyebrow">Four core questions</p>
+    <h2 id="questions-heading">Verified answers for visitors and AI agents</h2>
+    <div class="grid-2">
+      {FOUR_QUESTIONS.map((q) => (
+        <article class="card">
+          <h3>{q.n}. {q.question}</h3>
+          <p>{q.answer}</p>
+          <p class="mono" style="margin:0;font-size:0.8125rem;">
+            Sources:{" "}
+            {q.sources.map((s, idx) => (
+              <>
+                {idx > 0 && " | "}
+                <a href={s.url}>{s.label}</a>
+              </>
+            ))}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band card card--mist" aria-labelledby="social-card-heading">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <p class="eyebrow">Brand v5.0.0-rc.3 &amp; MCP</p>
+        <h2 id="social-card-heading">Built on open data, CC0 1.0, and a keyless MCP server</h2>
+        <p>
+          Every figure traces to a row in <a href="/sources/">Sources</a> and ships as JSON, CSV, and GeoJSON under{" "}
+          <a href="/data/index.json">/data/index.json</a>, plus 11 read-only tools at <code>/mcp</code>.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/directory/">Browse directory</a>
+          <a class="button button--secondary" href="/sources/">Download open data</a>
+        </div>
+      </div>
+      <img
+        src="/art/fusion-canyon-social.jpg"
+        width="640"
+        height="320"
+        alt="Fusion Canyon social card showing Poudre Canyon above a Fort Collins research campus"
+        style="width:100%;height:auto;border-radius:var(--r-bevel-sm);border:1px solid var(--c-border);"
+      />
+    </div>
+  </section>
+
+  <script is:inline src="/js/loop.js" defer></script>
+</Base>

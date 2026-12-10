@@ -1,0 +1,22 @@
+{
+  "name": "fusion-canyon",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm run -w @fusioncanyon/site dev",
+    "build": "npm run -w @fusioncanyon/site build",
+    "check": "npm run -w @fusioncanyon/site check",
+    "test": "npm run -w @fusioncanyon/site test"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261123.1": true
+  }
+}

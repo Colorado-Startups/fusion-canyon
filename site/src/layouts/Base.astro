@@ -1,0 +1,31 @@
+---
+import "../styles/tokens.css";
+import "../styles/fusion-canyon.css";
+import { Font } from "astro:assets";
+import HeadMeta from "../components/HeadMeta.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { siteGraph, type Node } from "../lib/jsonld";
+
+const { title, description, jsonld = [] } = Astro.props as {
+  title: string;
+  description: string;
+  jsonld?: Node[];
+};
+
+const graph = [...siteGraph(), ...jsonld];
+---
+<html lang="en" data-region="fusion-canyon">
+  <head>
+    <HeadMeta title={title} description={description} jsonld={graph} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>
