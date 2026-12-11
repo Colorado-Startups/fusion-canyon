@@ -1,53 +1,36 @@
-# Tasks
+# Tasks & tracking
 
-*Source of truth for the Fusion Canyon work queue. Cards live on the [project board](https://github.com/orgs/Colorado-Startups/projects/8). One Active task at a time as a norm.*
-
-## Active
-
-**FC-2 · Build fusioncanyon.co.** Spec: [`site_spec.md`](site_spec.md).
+Features and improvements live on [Project #8](https://github.com/orgs/Colorado-Startups/projects/8). Bugs, errors, and quick fixes live in [GitHub Issues](https://github.com/Colorado-Startups/fusion-canyon/issues).
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#FFF2E8","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  M1[1 Decide] --> M2[2 Measure] --> M3[3 Skeleton] --> M4[4 Data]
-  M4 --> M5[5 Pages] --> M6[6 AI] --> M7[7 Fantasy and motion] --> M8[8 Launch]
+  Feat["Features & improvements"] --> Board["Project #8<br/>Ideas · Next · Doing · Done"]
+  Bug["Bugs & quick fixes"] --> Issues["GitHub Issues<br/>Ordered P0 to P3"]
+  Board --> Wiki["Wiki pickup table"]
+  Issues --> Wiki
 ```
 
-| # | Milestone | Done when |
+## Live queues
+
+| Surface | Tracks | Link |
 |---|---|---|
-| 1 | Decide | No page or data file lists a dropped town as part of the corridor |
-| 2 | Measure | The Quality page builds on the latest Git Crafter, with a value or a reason for every metric |
-| 3 | Skeleton | `fusioncanyon.co` answers with its security headers |
-| 4 | Data | A fact with no source fails the build. Every roster row is complete |
-| 5 | Pages | Home, map and fusion each pass Lighthouse |
-| 6 | AI | Two agents given only the URL answer the four questions with source links |
-| 7 | Fantasy and motion | A loop plays on iPhone. Stills show under reduced motion |
-| 8 | Launch | Every Quality page score is at its goal, or a row says why |
+| Project board `#8` | Features and improvements (`Ideas`, `Next`, `Doing`, `Done`) | [Project #8](https://github.com/orgs/Colorado-Startups/projects/8) |
+| GitHub Issues | Open bugs and quick fixes (`P0` to `P3`) | [Issues](https://github.com/Colorado-Startups/fusion-canyon/issues) |
+| GitHub Wiki | Architectural overview and ordered pickup queues | [Wiki](https://github.com/Colorado-Startups/fusion-canyon/wiki) |
 
-| Rule | Detail |
-|---|---|
-| Pull request | Small, with a table and a linked issue |
-| Issue | Opened when its step starts, closed by its pull request |
+## Waiting
 
-## Blocked
+| Item | Blocker | Link |
+|---|---|---|
+| Pin Marvel Fusion US location on `/map/` | No public Fort Collins street address yet | [`Project #8` (Ideas)](https://github.com/orgs/Colorado-Startups/projects/8) |
 
-None.
+## Shipped milestones
 
-## Backlog
-
-1. **Fix clip playback on iPhone on the main site.** It waits for milestone 7, which proves the byte-range route here first.
-2. **Pin Marvel Fusion.** It has no public US address yet. Board card 4.5 holds it.
-
-## Done
-
-Details live in each pull request.
-
-| Date | Task |
-|---|---|
-| 2026-11-16 | Brand decided: the tagline "Build for fusion.", the palette, the phoenix and the Poudre Gate |
-| 2026-11-16 | Map line decided: main roads, with the west edge moving toward the Foothills Campus |
-| 2026-11-15 | Corridor boundary traced along four roads (#13) |
-| 2026-11-12 | Corridor map rebuilt in the repo (#11) |
-| 2026-11-12 | FC-1: public and open to contributors (#10) |
-| 2026-11-12 | Fact gate and Git Crafter setup (#4) |
-| 2026-11-12 | Vision page restored from its Artifact |
-| 2026-11-04 | Source record restored |
+| Date | Milestone | Reference |
+|---|---|---|
+| 2026-12-11 | Visual docs consolidation and obsolete draft cleanup | [PR #47](https://github.com/Colorado-Startups/fusion-canyon/pull/47) |
+| 2026-12-11 | `98 sq mi` `8`-road Greeley boundary expansion (`website#254`) | [PR #46](https://github.com/Colorado-Startups/fusion-canyon/pull/46) |
+| 2026-12-10 | Daily `sync-cs-data` check and live `fusioncanyon.co` launch | [PR #42](https://github.com/Colorado-Startups/fusion-canyon/pull/42), [PR #43](https://github.com/Colorado-Startups/fusion-canyon/pull/43) |
+| 2026-11-16 | Spec ([`site_spec.md`](site_spec.md)), Phoenix crest, tagline, and initial boundary | [#13](https://github.com/Colorado-Startups/fusion-canyon/pull/13), [#15](https://github.com/Colorado-Startups/fusion-canyon/issues/15) |
+| 2026-11-12 | FC-1 public repository, source record, and fact gate | [#4](https://github.com/Colorado-Startups/fusion-canyon/issues/4), [#10](https://github.com/Colorado-Startups/fusion-canyon/issues/10) |
