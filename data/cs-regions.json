@@ -330,7 +330,7 @@
       "rank": 1,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 99,
@@ -413,15 +413,15 @@
     "counts": {
       "startups": 7,
       "investors": 2,
-      "events": 11,
+      "events": 9,
       "resources": 36
     },
     "activity": {
-      "score": 56,
+      "score": 54,
       "rank": 2,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 89,
@@ -439,12 +439,13 @@
   {
     "id": "fusion-canyon",
     "name": "Fusion Canyon",
-    "summary": "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland and Windsor. It is named for the canyon and built on the plain, in Larimer and Weld counties. Berthoud is nearby.",
+    "summary": "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland, Windsor and Greeley. It is named for the canyon and built on the plain, in Larimer and Weld counties. Berthoud is nearby.",
     "url": "/regions/fusion-canyon/",
     "cities": [
       "Fort Collins",
       "Loveland",
-      "Windsor"
+      "Windsor",
+      "Greeley"
     ],
     "nearby": [
       "Timnath",
@@ -496,28 +497,30 @@
     "boardUrl": "https://github.com/orgs/Colorado-Startups/projects/8",
     "mcpUrl": "https://fusioncanyon.co/mcp",
     "counts": {
-      "startups": 2,
+      "startups": 3,
       "investors": 1,
       "events": 0,
       "resources": 34
     },
     "activity": {
-      "score": 37,
+      "score": 38,
       "rank": 3,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
-      "areaSqMi": 81,
-      "spanMi": 16.7,
-      "vsSiliconValley": 0.85,
+      "areaSqMi": 98,
+      "spanMi": 24.9,
+      "vsSiliconValley": 1.03,
       "roads": [
         "US-287",
         "CO-14",
         "I-25",
         "CO-392",
         "CO-257",
+        "US-34 Bus",
+        "US-85",
         "US-34"
       ]
     }
@@ -556,7 +559,7 @@
       "rank": 6,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 76,
@@ -619,7 +622,7 @@
       "rank": 4,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 96,
@@ -627,7 +630,7 @@
       "vsSiliconValley": 1.01,
       "roads": [
         "S Buckley Rd and Airport Blvd",
-        "Pe\u00f1a Blvd",
+        "Peña Blvd",
         "E 72nd Ave and Jackson Gap Rd",
         "Imboden Rd",
         "E 56th Ave",
@@ -680,7 +683,7 @@
       "rank": 5,
       "totalRegions": 6,
       "formula": "Score = Startups + Investors + Upcoming Events + Non-Investor Resources",
-      "asOf": "2026-12-10"
+      "asOf": "2026-12-11"
     },
     "geography": {
       "areaSqMi": 71,

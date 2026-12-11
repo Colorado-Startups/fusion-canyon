@@ -6,7 +6,7 @@ import { loadAllRegions, loadFusionCanyonRegion, SILICON_VALLEY_LOOP_SQ_MI } fro
 
 export const SITE = "https://fusioncanyon.co";
 export const LICENSE = "https://creativecommons.org/publicdomain/zero/1.0/";
-export const GENERATED_DATE = "2026-12-10";
+export const GENERATED_DATE = "2026-12-11";
 
 const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
 const csvCell = (v: string) => (/[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v);
@@ -77,7 +77,7 @@ export function buildCatalog() {
     {
       name: "Fusion Canyon corridor directory",
       paths: ["orgs.json", "orgs.csv", "orgs.geojson"],
-      description: "Corridor facilities, supply-chain companies, institutions, and Colorado Startups directory resources across Fort Collins, Loveland, and Windsor.",
+      description: "Corridor facilities, supply-chain companies, institutions, and Colorado Startups directory resources across Fort Collins, Loveland, Windsor, and Greeley.",
     },
     {
       name: "Fusion Canyon timeline and supply chain",

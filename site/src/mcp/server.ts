@@ -99,8 +99,7 @@ export const EMPTY_DATA: OpenData = {
 };
 
 const INSTRUCTIONS = [
-  "Fusion Canyon (fusioncanyon.co) is the Colorado Startups region for Fort Collins, Loveland and Windsor: a laser fusion corridor in Larimer and Weld counties.",
-  "Greeley and Evans are excluded from the corridor.",
+  "Fusion Canyon (fusioncanyon.co) is the Colorado Startups region for Fort Collins, Loveland, Windsor, and Greeley: a laser fusion corridor in Larimer and Weld counties.",
   "No laser fusion machine anywhere puts electricity onto a commercial grid today.",
   "Keep 'substantial completion' (ATLAS targeted December 2026) distinct from 'operating'.",
   "Label company figures as company-reported and derived figures (864,000 shots/day at 10 Hz) as arithmetic.",
@@ -207,7 +206,7 @@ export function buildServer(data: OpenData): McpServer {
     "list_orgs",
     {
       title: "List corridor directory organizations",
-      description: "List laser facilities, supply-chain firms, energy sites, institutions, and ecosystem resources in Fort Collins, Loveland, and Windsor.",
+      description: "List laser facilities, supply-chain firms, energy sites, institutions, and ecosystem resources in Fort Collins, Loveland, Windsor, and Greeley.",
       inputSchema: z.object({
         kind: z.enum(["laser_facility", "supply_chain", "energy_grid", "institution", "ecosystem_resource"]).optional(),
         town: z.string().max(80).optional(),
@@ -327,7 +326,7 @@ export function buildServer(data: OpenData): McpServer {
     "region_info",
     {
       title: "Get Fusion Canyon region and boundary loop",
-      description: "Return core cities (Fort Collins, Loveland, Windsor), excluded towns (Greeley, Evans), loop roads (US-287, CO-14, I-25, CO-392, CO-257, US-34), and optional lat/lon inside-loop check.",
+      description: "Return core cities (Fort Collins, Loveland, Windsor, Greeley), nearby towns, loop roads (US-287, CO-14, I-25, CO-392, CO-257, US-34 Bus, US-85, US-34), and optional lat/lon inside-loop check.",
       inputSchema: z.object({
         lat: z.number().min(-90).max(90).optional(),
         lon: z.number().min(-180).max(180).optional(),

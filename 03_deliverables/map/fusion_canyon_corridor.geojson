@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "name": "Fusion Canyon corridor",
  "license": "CC0-1.0",
- "sources_checked": "2026-12-10",
+ "sources_checked": "2026-12-11",
  "note": "Coordinates from the US Census Geocoder and TIGERweb, USGS (GNIS and NWIS) and EIA, never from OpenStreetMap.",
  "features": [
   {
@@ -271,10 +271,10 @@
    "properties": {
     "name": "Corridor boundary (proposed)",
     "category": "Boundary",
-    "note": "The loop US-287, CO-14, I-25, CO-392, CO-257 and US-34 close: 81 sq mi, 0.85 times Silicon Valley's US-101 and I-280 loop (95 sq mi), measured from Census road lines (coloradostartups.org commit 032238c1). A proposal, not a legal line.",
-    "source_url": "https://github.com/Colorado-Startups/website/blob/032238c185707b151e566e0430f29c73b5cc8f1b/data/geo/README.md",
+    "note": "The loop US-287, CO-14, I-25, CO-392, CO-257, US-34 Bus, US-85 and US-34 close: 98 sq mi, 1.03 times Silicon Valley's US-101 and I-280 loop (95 sq mi), measured from Census road lines (coloradostartups.org commit f5a4ae8a). A proposal, not a legal line.",
+    "source_url": "https://github.com/Colorado-Startups/website/blob/f5a4ae8adc9c444815f4f02f73c0168250962d3d/data/geo/README.md",
     "coord_source": "census_tigerweb",
-    "coord_detail": "TIGERweb Transportation layers 2, 6 and 8, traced by scripts/geo/build.mjs in Colorado-Startups/website at 032238c185707b151e566e0430f29c73b5cc8f1b"
+    "coord_detail": "TIGERweb Transportation layers 2, 6 and 8, traced by scripts/geo/build.mjs in Colorado-Startups/website at f5a4ae8adc9c444815f4f02f73c0168250962d3d"
    },
    "geometry": {
     "type": "Polygon",
@@ -309,8 +309,156 @@
        40.40654
       ],
       [
+       -104.85095,
+       40.40636
+      ],
+      [
+       -104.8272,
+       40.40646
+      ],
+      [
+       -104.82472,
+       40.40606
+      ],
+      [
+       -104.82307,
+       40.40538
+      ],
+      [
+       -104.8073,
+       40.39729
+      ],
+      [
+       -104.80024,
+       40.39307
+      ],
+      [
+       -104.79866,
+       40.39248
+      ],
+      [
+       -104.79686,
+       40.39213
+      ],
+      [
+       -104.79388,
+       40.39202
+      ],
+      [
+       -104.74967,
+       40.39203
+      ],
+      [
+       -104.74427,
+       40.39231
+      ],
+      [
+       -104.69731,
+       40.39191
+      ],
+      [
+       -104.69568,
+       40.39176
+      ],
+      [
+       -104.68866,
+       40.39021
+      ],
+      [
+       -104.68775,
+       40.39028
+      ],
+      [
+       -104.68626,
+       40.39074
+      ],
+      [
+       -104.68092,
+       40.39269
+      ],
+      [
+       -104.68,
+       40.3935
+      ],
+      [
+       -104.67956,
+       40.39476
+      ],
+      [
+       -104.67988,
+       40.41008
+      ],
+      [
+       -104.68446,
+       40.41011
+      ],
+      [
+       -104.68621,
+       40.40989
+      ],
+      [
+       -104.69098,
+       40.40992
+      ],
+      [
+       -104.69084,
+       40.42254
+      ],
+      [
+       -104.71025,
+       40.42265
+      ],
+      [
+       -104.71716,
+       40.42295
+      ],
+      [
+       -104.73519,
+       40.42287
+      ],
+      [
+       -104.74819,
+       40.42187
+      ],
+      [
+       -104.76455,
+       40.42132
+      ],
+      [
+       -104.79404,
+       40.42148
+      ],
+      [
+       -104.81351,
+       40.42132
+      ],
+      [
+       -104.83081,
+       40.42155
+      ],
+      [
+       -104.84616,
+       40.42119
+      ],
+      [
+       -104.84884,
+       40.42089
+      ],
+      [
+       -104.85091,
+       40.42046
+      ],
+      [
+       -104.85331,
+       40.41973
+      ],
+      [
+       -104.85509,
+       40.419
+      ],
+      [
        -104.86985,
-       40.40641
+       40.41079
       ],
       [
        -104.86986,

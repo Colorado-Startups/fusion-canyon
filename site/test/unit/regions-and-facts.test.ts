@@ -13,7 +13,7 @@ describe("regions and facts", () => {
 
     expect(all.length).toBe(6);
     expect(region.id).toBe("fusion-canyon");
-    expect(region.cities).toEqual(["Fort Collins", "Loveland", "Windsor"]);
+    expect(region.cities).toEqual(["Fort Collins", "Loveland", "Windsor", "Greeley"]);
     expect(region.activity.rank).toBe(3);
     expect(region.activity.totalRegions).toBe(6);
     expect(region.geography.areaSqMi).toBeGreaterThan(0);
@@ -47,8 +47,10 @@ describe("regions and facts", () => {
 
   it("checks point-in-polygon for the corridor loop", () => {
     const boundary = corridorBoundary();
-    // Fort Collins Harmony/Ziegler inside the tightened 81 sq mi loop
+    // Fort Collins Harmony/Ziegler inside the 98 sq mi loop
     expect(insideLoop([-105.02, 40.53], boundary.ring)).toBe(true);
+    // Greeley inside the eastern US-34 Bus / US-85 / US-34 spur
+    expect(insideLoop([-104.772887, 40.417205], boundary.ring)).toBe(true);
     // Denver (Xcimer) is far south outside the loop
     expect(insideLoop([-104.86843, 39.78257], boundary.ring)).toBe(false);
   });

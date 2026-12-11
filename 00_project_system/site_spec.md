@@ -15,7 +15,7 @@ flowchart LR
 
 | Topic | Decision |
 |---|---|
-| Cities | Fort Collins, Loveland, Windsor. Greeley is out |
+| Cities | Fort Collins, Loveland, Windsor, Greeley (expanded 2026-12-11) |
 | Tagline | Build for fusion. |
 | Look | Light only. The two-walls mark. Teal, copper and canyon red |
 | Fantasy | A plasma phoenix from the crest's ring of fire. The Poudre Gate at the canyon mouth |
