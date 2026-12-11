@@ -29,7 +29,7 @@ flowchart LR
 
 | Date | Milestone | Reference |
 |---|---|---|
-| 2026-12-11 | Visual docs consolidation and obsolete draft cleanup | This branch (`Closes #23, #26, #36`) |
+| 2026-12-11 | Visual docs consolidation and obsolete draft cleanup | [PR #47](https://github.com/Colorado-Startups/fusion-canyon/pull/47) |
 | 2026-12-11 | `98 sq mi` `8`-road Greeley boundary expansion (`website#254`) | [PR #46](https://github.com/Colorado-Startups/fusion-canyon/pull/46) |
 | 2026-12-10 | Daily `sync-cs-data` check and live `fusioncanyon.co` launch | [PR #42](https://github.com/Colorado-Startups/fusion-canyon/pull/42), [PR #43](https://github.com/Colorado-Startups/fusion-canyon/pull/43) |
 | 2026-11-16 | Spec ([`site_spec.md`](site_spec.md)), Phoenix crest, tagline, and initial boundary | [#13](https://github.com/Colorado-Startups/fusion-canyon/pull/13), [#15](https://github.com/Colorado-Startups/fusion-canyon/issues/15) |
