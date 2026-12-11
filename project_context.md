@@ -4,7 +4,7 @@
 
 ## The idea
 
-Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland and Windsor, in Larimer and Weld counties. Its subject is laser-driven fusion: the lasers that drive it, and the supply chain those lasers need. The tagline is "Build for fusion." The owner set it on 2026-11-16.
+Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland, Windsor and Greeley, in Larimer and Weld counties. Its subject is laser-driven fusion: the lasers that drive it, and the supply chain those lasers need. The tagline is "Build for fusion." The owner set it on 2026-11-16.
 
 ## The name
 
@@ -12,10 +12,9 @@ The region is named for the canyon and built on the plain. Copy never places the
 
 ## The core
 
-- **Core cities:** Fort Collins, Loveland and Windsor, the corners of the road loop US-287, CO-14, CO-257 and US-34.
-- **Nearby:** Timnath, Wellington, Berthoud, Johnstown and Estes Park.
-- **Out:** Greeley and Evans. The owner cut Greeley on 2026-11-16 because it stretches the region too far, and Evans sits beyond it.
-- **Status:** the owner set the city list on 2026-11-16.
+- **Core cities:** Fort Collins, Loveland, Windsor and Greeley, inside the 98 sq mi loop of US-287, CO-14, I-25, CO-392, CO-257, US-34 Bus, US-85 and US-34.
+- **Nearby:** Timnath, Wellington, Berthoud, Johnstown, Evans and Estes Park.
+- **Status:** the owner expanded the loop on 2026-12-11 via US-34 Bus (10th St) and US-85 to include Greeley while staying under 100 sq mi.
 
 ## What the corridor holds today
 

@@ -1,8 +1,8 @@
 import rawRegions from "../../../data/cs-regions.json" with { type: "json" };
 
 export const REGION_ID = "fusion-canyon";
-export const CORE_CITIES = ["Fort Collins", "Loveland", "Windsor"] as const;
-export const DROPPED_TOWNS = ["Greeley", "Evans"] as const;
+export const CORE_CITIES = ["Fort Collins", "Loveland", "Windsor", "Greeley"] as const;
+export const DROPPED_TOWNS = [] as const;
 const DROPPED_SET = new Set<string>(DROPPED_TOWNS);
 
 export interface CsRegionCounts {
@@ -72,10 +72,10 @@ export function loadFusionCanyonRegion(): {
   if (!fc) throw new Error(`data/cs-regions.json is missing ${REGION_ID}`);
   const nearby = (fc.nearby ?? []).filter((t) => !DROPPED_SET.has(t));
   const geography: CsRegionGeography = fc.geography ?? {
-    areaSqMi: 81,
-    spanMi: 16.7,
-    vsSiliconValley: 0.85,
-    roads: ["US-287", "CO-14", "I-25", "CO-392", "CO-257", "US-34"],
+    areaSqMi: 98,
+    spanMi: 24.9,
+    vsSiliconValley: 1.03,
+    roads: ["US-287", "CO-14", "I-25", "CO-392", "CO-257", "US-34 Bus", "US-85", "US-34"],
   };
   return {
     id: fc.id,

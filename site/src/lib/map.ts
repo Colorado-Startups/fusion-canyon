@@ -45,7 +45,7 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-const DROPPED_RE = new RegExp(`\\b(${DROPPED_TOWNS.join("|")})\\b`, "i");
+const DROPPED_RE = DROPPED_TOWNS.length > 0 ? new RegExp(`\\b(${DROPPED_TOWNS.join("|")})\\b`, "i") : null;
 
 export function loadCorridorGeoJson() {
   return rawGeoJson;
@@ -58,7 +58,7 @@ export function corridorSites(): CorridorSite[] {
     .map((f) => {
       const p = f.properties;
       const [lon, lat] = f.geometry.coordinates as [number, number];
-      if (DROPPED_RE.test(String(p.town ?? ""))) {
+      if (DROPPED_RE?.test(String(p.town ?? ""))) {
         throw new Error(`Corridor site lists dropped town: ${p.town}`);
       }
       return {

@@ -27,7 +27,7 @@ export function buildTwins(): Map<string, string> {
       `- Rank: #${region.activity.rank} of ${region.activity.totalRegions} Colorado Startups regions (score ${region.activity.score} as of ${region.activity.asOf})`,
       `- 4-way tally: ${region.counts.startups} startups, ${region.counts.investors} investors, ${region.counts.events} upcoming events, ${region.counts.resources} non-investor resources`,
       `- Road loop: ${region.geography.roads.join(", ")} (${region.geography.areaSqMi} sq mi, ${region.geography.vsSiliconValley}x Silicon Valley's ${SILICON_VALLEY_LOOP_SQ_MI} sq mi loop)`,
-      `- Excluded towns: ${region.droppedTowns.join(" and ")} are out of the corridor`,
+      ...(region.droppedTowns.length > 0 ? [`- Excluded towns: ${region.droppedTowns.join(" and ")} are out of the corridor`] : []),
       "",
       "## Four core questions",
       "",
@@ -61,7 +61,7 @@ export function buildTwins(): Map<string, string> {
     [
       "# Fusion Canyon directory",
       "",
-      `Core cities: ${region.cities.join(", ")}. Nearby: ${region.nearby.join(", ")}. Excluded: ${region.droppedTowns.join(", ")}.`,
+      `Core cities: ${region.cities.join(", ")}. Nearby: ${region.nearby.join(", ")}.${region.droppedTowns.length > 0 ? ` Excluded: ${region.droppedTowns.join(", ")}.` : ""}`,
       "",
       ...orgs.map((o) => `- **${o.name}** (${o.kind}, ${o.town}, ${o.status}): ${o.summary} [Source](${o.sourceUrl})`),
       "",

@@ -17,9 +17,8 @@ describe("built HTML pages DOM", () => {
     const text = doc.body.textContent ?? "";
     expect(text).toContain("Build for fusion.");
     expect(text).toContain("#3 of 6");
-    expect(text).toContain("Fort Collins, Loveland, Windsor");
-    expect(text).toContain("Greeley and Evans are out.");
-    expect(text).toContain("81 sq mi");
+    expect(text).toContain("Fort Collins, Loveland, Windsor, Greeley");
+    expect(text).toContain("98 sq mi");
     expect(doc.querySelector("video source[src='/media/fusion.mp4']")).not.toBeNull();
   });
 

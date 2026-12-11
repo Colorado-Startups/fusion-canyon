@@ -237,14 +237,15 @@ export const FACTS: readonly Fact[] = [
   {
     id: "core-population",
     section: "Place and scale",
-    value: "278,904",
+    value: "387,699",
     label: "Core cities 2020 Census population",
     kind: "measured",
-    claim: "Core cities 2020 Census population totals 278,904 (Fort Collins 169,810; Loveland 76,378; Windsor 32,716). Core plus five nearby towns (Timnath, Wellington, Berthoud, Johnstown, Estes Park) totals 329,977.",
-    note: "Greeley and Evans excluded per 2026-11-16 owner decision. Read from Census Bureau Data API variable P1_001N (not endorsed by the Census Bureau).",
-    read: "2026-11-16",
+    claim: "Core cities 2020 Census population totals 387,699 (Fort Collins 169,810; Loveland 76,378; Windsor 32,716; Greeley 108,795). Core plus six nearby towns (Timnath, Wellington, Berthoud, Johnstown, Evans, Estes Park) totals 460,937.",
+    note: "Greeley added to core and Evans kept nearby per 2026-12-11 owner boundary decision. Fort Collins, Loveland, Windsor, and five nearby towns read 2026-11-16 from Census PL 94-171 (P1_001N); Greeley (108,795) and Evans (22,165) verified 2026-12-11 from US Census TIGERweb 2020 layer 25 (POP100).",
+    read: "2026-12-11",
     sources: [
       { label: "U.S. Census 2020 PL 94-171", url: "https://data.census.gov/table?q=P1&y=2020&d=DEC%20Redistricting%20Data%20%28PL%2094-171%29&g=0400000US08$1600000" },
+      { label: "U.S. Census TIGERweb 2020 Places (POP100)", url: "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25" },
     ],
   },
   {
@@ -386,7 +387,6 @@ export const DELIBERATELY_NOT_CLAIMED: readonly string[] = [
   "Fuel cycle specifics for Marvel Fusion targets (not verified to a primary source).",
   "CSU total enrollment or unverified employer headcounts.",
   "Any aggregate dollar size for the Northern Colorado fusion economy.",
-  "Greeley or Evans as part of the corridor (removed 2026-11-16).",
 ];
 
 export interface FourQuestion {
@@ -430,7 +430,7 @@ export const FOUR_QUESTIONS: readonly FourQuestion[] = [
     n: 4,
     question: "How do Fusion Canyon and Photon Mountain fit together?",
     answer:
-      "They sit roughly 50 miles apart along I-25 as sister Colorado Startups and Colorado Compute corridors: Photon Mountain (Boulder, Golden, Arvada, Denver) builds computing with light, while Fusion Canyon (Fort Collins, Loveland, Windsor) builds the high-power lasers and future power systems.",
+      "They sit roughly 50 miles apart along I-25 as sister Colorado Startups and Colorado Compute corridors: Photon Mountain (Boulder, Golden, Arvada, Denver) builds computing with light, while Fusion Canyon (Fort Collins, Loveland, Windsor, Greeley) builds the high-power lasers and future power systems.",
     sources: [
       { label: "Colorado Startups", url: "https://coloradostartups.org/regions/fusion-canyon/" },
       { label: "Photon Mountain", url: "https://photonmountain.co" },

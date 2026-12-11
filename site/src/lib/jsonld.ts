@@ -6,7 +6,7 @@ export type Node = Record<string, unknown>;
 
 export const TAGLINE = "Build for fusion.";
 export const DESCRIPTION =
-  "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland and Windsor: a laser fusion corridor in Larimer and Weld counties. Named for the canyon, built on the plain.";
+  "Fusion Canyon is the Colorado Startups region for Fort Collins, Loveland, Windsor, and Greeley: a laser fusion corridor in Larimer and Weld counties. Named for the canyon, built on the plain.";
 export const ORG_ID = `${SITE}/#org`;
 export const WEBSITE_ID = `${SITE}/#website`;
 export const PLACE_ID = `${SITE}/#region`;
