@@ -97,15 +97,15 @@ const svLoopBarWidth = Math.round((SILICON_VALLEY_LOOP_SQ_MI / maxLoopSqMi) * 21
         <svg class="svg-frame" viewBox="0 0 520 220" role="img" aria-label={`Map preview comparing Fusion Canyon's ${region.geography.areaSqMi} square mile road loop against Silicon Valley's ${SILICON_VALLEY_LOOP_SQ_MI} square mile loop`}>
           <rect width="520" height="220" fill="#F2F4F8"></rect>
           <rect x="24" y="28" width="220" height="164" rx="10" fill="#FFFFFF" stroke="#6675A9"></rect>
-          <path d="M48 64 L126 64 L126 106 L168 106 L174 134 L222 134 L222 162 L58 162 Z" fill="#FEF0E9" stroke="#001970" stroke-width="2.5"></path>
-          <circle cx="68" cy="76" r="6" fill="#001970"></circle>
-          <text x="78" y="80" font-family="monospace" font-size="10.5" fill="#001970">Fort Collins</text>
-          <circle cx="156" cy="114" r="5" fill="#9A4901"></circle>
-          <text x="132" y="101" font-family="monospace" font-size="10.5" fill="#001970">Windsor</text>
-          <circle cx="68" cy="152" r="5" fill="#9A4901"></circle>
-          <text x="78" y="156" font-family="monospace" font-size="10.5" fill="#001970">Loveland</text>
-          <circle cx="206" cy="148" r="5" fill="#9A4901"></circle>
-          <text x="172" y="146" font-family="monospace" font-size="10.5" fill="#001970">Greeley</text>
+          <path d="M44 62 L148 62 L148 110 L184 110 L188 138 L228 138 L228 176 L44 176 Z" fill="#FEF0E9" stroke="#001970" stroke-width="2.5"></path>
+          <circle cx="54" cy="76" r="5.5" fill="#001970"></circle>
+          <text x="64" y="80" font-family="monospace" font-size="10" fill="#001970">Fort Collins</text>
+          <circle cx="166" cy="120" r="5" fill="#9A4901"></circle>
+          <text x="156" y="124" text-anchor="end" font-family="monospace" font-size="10" fill="#001970">Windsor</text>
+          <circle cx="54" cy="160" r="5" fill="#9A4901"></circle>
+          <text x="64" y="164" font-family="monospace" font-size="10" fill="#001970">Loveland</text>
+          <circle cx="216" cy="160" r="5" fill="#9A4901"></circle>
+          <text x="206" y="164" text-anchor="end" font-family="monospace" font-size="10" fill="#001970">Greeley</text>
           <text x="134" y="42" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#9A4901">{region.geography.roads.slice(0, 4).join(" / ")}</text>
           <text x="134" y="53" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#9A4901">{region.geography.roads.slice(4).join(" / ")}</text>
 
