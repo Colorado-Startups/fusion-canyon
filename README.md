@@ -9,7 +9,7 @@ a [Colorado Startups](https://coloradostartups.org) and Colorado Compute project
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FFF2E8","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  Data["data/cs-regions.json<br/>02_substance/"] --> Web["Colorado-Startups/website<br/>@cs/region"]
+  Data["02_substance/<br/>Region hubs"] --> Web["Colorado-Startups/website<br/>@cs/region"]
   Map["03_deliverables/map/<br/>GeoJSON"] --> Web
   Web --> Worker["Cloudflare Workers<br/>fusioncanyon.co · /mcp"]
   Map --> Pages["GitHub Pages<br/>/map/ · Quality · Process"]
@@ -23,9 +23,9 @@ flowchart LR
 | Live site | [`https://fusioncanyon.co`](https://fusioncanyon.co) (`@cs/region`, `/mcp`, `$0` spend) | [website/sites/fusion-canyon](https://github.com/Colorado-Startups/website/tree/main/sites/fusion-canyon) |
 | Tagline | `"Build for fusion."` (set 2026-11-16) | [`00_project_system/site_spec.md`](00_project_system/site_spec.md) |
 | Corridor loop | `98 sq mi` (`1.03x` Silicon Valley, `24.9 mi` span, `8` roads: `US-287`, `CO-14`, `I-25`, `CO-392`, `CO-257`, `US-34 Bus`, `US-85`, `US-34`) | [Geo method](https://github.com/Colorado-Startups/website/blob/main/data/geo/README.md) |
-| Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley`; nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`data/cs-regions.json`](data/cs-regions.json) |
+| Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley`; nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Population | `387,699` core (`460,937` with nearby towns) | [U.S. Census 2020](02_substance/sources_2026-09-22.md) |
-| Region Games rank | `#3 of 6` (`3` startups, `1` investor, `0` events, `34` resources, `38` score) | [`data/cs-regions.json`](data/cs-regions.json) |
+| Region Games feed | Live 6-region activity leaderboard and metrics | [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Sister corridor | Photon Mountain, about 50 miles south on I-25 (one of six regions) | [`00_project_system/site_spec.md`](00_project_system/site_spec.md) |
 | Planning | [Wiki](https://github.com/Colorado-Startups/fusion-canyon/wiki) · [Project #8](https://github.com/orgs/Colorado-Startups/projects/8) · [Issues](https://github.com/Colorado-Startups/fusion-canyon/issues) · [Connector role](https://coloradostartups.org/get-involved/fusion-canyon-connector/) | Live trackers |
 
@@ -33,7 +33,7 @@ flowchart LR
 
 | Directory | Role | Key command or entry |
 |---|---|---|
-| [`data/`](data/), [`website/sites/fusion-canyon`](https://github.com/Colorado-Startups/website/tree/main/sites/fusion-canyon) | Regional records (`cs-regions.json`) and live shared `@cs/region` site runtime | `ci / ci-ok` |
+| [`02_substance/`](02_substance/), [`website/sites/fusion-canyon`](https://github.com/Colorado-Startups/website/tree/main/sites/fusion-canyon) | Verified source facts and live shared `@cs/region` runtime | `ci / ci-ok` |
 | [`00_project_system/`](00_project_system/) | Site spec, honesty rules, and tracker links | [`site_spec.md`](00_project_system/site_spec.md), [`tasks.md`](00_project_system/tasks.md) |
 | [`02_substance/`](02_substance/) | Verified source record with primary links | [`sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) |
 | [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON boundary and `13`-site corridor map | [`fusion_canyon_corridor.geojson`](03_deliverables/map/fusion_canyon_corridor.geojson) |

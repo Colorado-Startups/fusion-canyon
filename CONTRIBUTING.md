@@ -25,7 +25,7 @@ flowchart LR
 
 | Work | Target files |
 |---|---|
-| Source or correct a verified fact with a primary link | [`02_substance/sources_2026-09-22.md`](02_substance/sources_2026-09-22.md), [`site/src/lib/facts.ts`](site/src/lib/facts.ts) |
+| Source or correct a verified fact with a primary link | [`02_substance/sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) |
 | Add a corridor site with a `source_url` from US Census Geocoder, USGS, or the owner (never OpenStreetMap) | [`03_deliverables/map/fusion_canyon_corridor.geojson`](03_deliverables/map/fusion_canyon_corridor.geojson) |
 | Weigh in on positioning, the tagline `"Build for fusion."`, and the mark | [Discussions, Ideas](https://github.com/Colorado-Startups/fusion-canyon/discussions/categories/ideas) |
 
@@ -35,7 +35,6 @@ flowchart LR
 git clone https://github.com/<you>/fusion-canyon
 cd fusion-canyon
 python3 -I tools/voice_lint.py $(git ls-files '*.md')
-npm run check && npm run build && npm test
 ```
 
 ## 3. Rules & license
@@ -56,6 +55,6 @@ Content is [CC0 1.0](LICENSE); code is `CC0-1.0 OR 0BSD`. By contributing you of
 | Pull request paths | Merge path |
 |---|---|
 | Content and data in `02_substance/` and `03_deliverables/map/` | Reviewed by an AI agent and squash-merged after checks pass |
-| Any other path (`site/`, `.github/`, `tools/`, `quality/`, `AGENTS.md`, `CLAUDE.md`, health docs) | Orchestrator rebuilds with `Co-authored-by` credit or a maintainer reviews |
+| Any other path (`.github/`, `tools/`, `quality/`, `AGENTS.md`, `CLAUDE.md`, health docs) | Orchestrator rebuilds with `Co-authored-by` credit or a maintainer reviews |
 
 Agents never approve a pull request. Fork workflows wait for maintainer approval and receive no secrets.

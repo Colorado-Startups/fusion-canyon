@@ -22,6 +22,7 @@ jobs:
         **/*.md
         **/*.html
         **/*.json
+        **/*.geojson
         data/**
         tools/**
         quality/**
@@ -45,7 +46,7 @@ jobs:
             if not path.is_file():
                 continue
             suffix = path.suffix.lower()
-            if suffix not in {".md", ".yml", ".yaml", ".json"}:
+            if suffix not in {".md", ".yml", ".yaml", ".json", ".geojson"}:
                 continue
             checked += 1
             text = path.read_text(encoding="utf-8")
@@ -54,14 +55,17 @@ jobs:
                     errors.append(f"{path}:{idx}: contains em dash")
                 if " \u2013 " in line:
                     errors.append(f"{path}:{idx}: contains spaced en dash")
-            if suffix == ".json":
+            if suffix in {".json", ".geojson"}:
                 try:
-                    json.loads(text)
+                    data = json.loads(text)
+                    if suffix == ".geojson":
+                        if data.get("type") != "FeatureCollection" or not data.get("features"):
+                            errors.append(f"{path}: invalid GeoJSON FeatureCollection")
                 except ValueError as exc:
                     errors.append(f"{path}: invalid JSON: {exc}")
 
         if errors:
             print("\n".join(errors), file=sys.stderr)
             sys.exit(1)
-        print(f"OK: {checked} files checked, zero em/spaced-en dashes, valid JSON")
+        print(f"OK: {checked} files checked, zero em/spaced-en dashes, valid JSON/GeoJSON")
         PY
