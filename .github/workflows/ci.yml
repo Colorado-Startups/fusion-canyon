@@ -1,7 +1,7 @@
 name: ci
 
 # The Bastion CI standard (templates/ci/README.md, v7.2.0), keeping job id `ci` so `ci / ci-ok` matches the ruleset.
-# Short runs the Markdown voice lint and JSON/dash checks; standard checks, builds, and tests the Astro site and Worker.
+# Short runs the Markdown voice lint and JSON/dash checks (live site builds moved to Colorado-Startups/website).
 on:
   pull_request:
   push:
@@ -22,6 +22,7 @@ jobs:
         **/*.md
         **/*.html
         **/*.json
+        data/**
         tools/**
         quality/**
       short: |
@@ -64,15 +65,3 @@ jobs:
             sys.exit(1)
         print(f"OK: {checked} files checked, zero em/spaced-en dashes, valid JSON")
         PY
-      standard-paths: |
-        site/**
-        data/**
-        02_substance/**
-        03_deliverables/map/**
-        package.json
-        package-lock.json
-        .github/workflows/ci.yml
-      standard: |
-        npm run check
-        npm run build
-        npm test

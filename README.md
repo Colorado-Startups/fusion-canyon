@@ -9,9 +9,9 @@ a [Colorado Startups](https://coloradostartups.org) and Colorado Compute project
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FFF2E8","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  Data["02_substance/<br/>data/cs-regions.json"] --> Site["Astro 7 (site/)"]
-  Map["03_deliverables/map/<br/>13-site GeoJSON"] --> Site
-  Site --> Worker["Cloudflare Workers<br/>fusioncanyon.co · /mcp · /media/*"]
+  Data["data/cs-regions.json<br/>02_substance/"] --> Web["Colorado-Startups/website<br/>@cs/region"]
+  Map["03_deliverables/map/<br/>GeoJSON"] --> Web
+  Web --> Worker["Cloudflare Workers<br/>fusioncanyon.co · /mcp"]
   Map --> Pages["GitHub Pages<br/>/map/ · Quality · Process"]
   Gates["quality/ · tools/voice_lint.py"] -.-> Pages
 ```
@@ -20,7 +20,7 @@ flowchart LR
 
 | Metric | Value | Source |
 |---|---|---|
-| Live site | [`https://fusioncanyon.co`](https://fusioncanyon.co) (`Astro 7`, `/mcp`, `/media/*`, `$0` spend) | [Cloudflare Worker](site/wrangler.jsonc) |
+| Live site | [`https://fusioncanyon.co`](https://fusioncanyon.co) (`@cs/region`, `/mcp`, `$0` spend) | [website/sites/fusion-canyon](https://github.com/Colorado-Startups/website/tree/main/sites/fusion-canyon) |
 | Tagline | `"Build for fusion."` (set 2026-11-16) | [`00_project_system/site_spec.md`](00_project_system/site_spec.md) |
 | Corridor loop | `98 sq mi` (`1.03x` Silicon Valley, `24.9 mi` span, `8` roads: `US-287`, `CO-14`, `I-25`, `CO-392`, `CO-257`, `US-34 Bus`, `US-85`, `US-34`) | [Geo method](https://github.com/Colorado-Startups/website/blob/main/data/geo/README.md) |
 | Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley`; nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`data/cs-regions.json`](data/cs-regions.json) |
@@ -33,7 +33,7 @@ flowchart LR
 
 | Directory | Role | Key command or entry |
 |---|---|---|
-| [`site/`](site/), [`data/`](data/) | Live Astro 7 site, `/mcp`, `/data/*.json`, and `/media/*` | `npm run check && npm run build && npm test` |
+| [`data/`](data/), [`website/sites/fusion-canyon`](https://github.com/Colorado-Startups/website/tree/main/sites/fusion-canyon) | Regional records (`cs-regions.json`) and live shared `@cs/region` site runtime | `ci / ci-ok` |
 | [`00_project_system/`](00_project_system/) | Site spec, honesty rules, and tracker links | [`site_spec.md`](00_project_system/site_spec.md), [`tasks.md`](00_project_system/tasks.md) |
 | [`02_substance/`](02_substance/) | Verified source record with primary links | [`sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) |
 | [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON boundary and `13`-site corridor map | [`fusion_canyon_corridor.geojson`](03_deliverables/map/fusion_canyon_corridor.geojson) |
@@ -76,5 +76,5 @@ Third-party material keeps its own terms.
 |---|---|---|
 | Linked pages and external names | [`02_substance/`](02_substance/), [`03_deliverables/map/`](03_deliverables/map/) | Owned by respective publishers; CC0 covers only our table and compilation |
 | Git Crafter files (`quality/`, `.github/`, `tools/voice_lint.py`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`). | listed | [Apache-2.0](https://github.com/SoulCraft-Org/git-crafter/blob/main/LICENSE) from SoulCraft-Org/git-crafter. |
-| Brand media (`fusion-canyon-social.jpg`, `fortcollins.jpg`, `fusion-canyon-region.jpg`, `fusion.{mp4,webm}`). | [`site/public/art/`](site/public/art/), [`site/public/media/`](site/public/media/) | Photo derivatives use Charles Willgren ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). Crests and seal are CC0 1.0. |
+| Brand media (`fusion-canyon-social.jpg`, `fortcollins.jpg`, `fusion-canyon-region.jpg`, `fusion.{mp4,webm}`). | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) + `Colorado-Startups/brand` | Photo derivatives use Charles Willgren ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). Crests and seal are CC0 1.0. |
 | Map data, fonts, and tiles (`fusion_canyon_corridor.geojson`). | [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON is CC0 1.0 (US Census, USGS GNIS, EIA). Basemap loads OpenFreeMap (OpenMapTiles, OSM ODbL), Mapterhorn, MapLibre GL, and Google Fonts (`Archivo`, `DM Mono`, SIL OFL 1.1). |
