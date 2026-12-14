@@ -5,7 +5,7 @@
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FFF2E8","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  Src["02_substance/sources_2026-09-22.md<br/>data/cs-regions.json<br/>03_deliverables/map/"] --> Build["Astro 7 (site/)"]
+  Src["02_substance/sources_2026-09-22.md<br/>03_deliverables/map/<br/>Colorado-Startups Hubs"] --> Build["Colorado-Startups/website (@cs/region)"]
   Build --> Routes["7 pages + /data/*.json<br/>/llms.txt + Markdown twins"]
   Build --> Worker["Cloudflare Worker<br/>/mcp + /media/*"]
   Routes --> Live["fusioncanyon.co"]
@@ -16,13 +16,13 @@ flowchart LR
 
 | Topic | Decision | Source |
 |---|---|---|
-| Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley` (`98 sq mi`, `8` roads, expanded 2026-12-11); nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`data/cs-regions.json`](../data/cs-regions.json) |
+| Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley` (`98 sq mi`, `8` roads, expanded 2026-12-11); nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Name rule | `"Named for the canyon, built on the plain."` Copy never places the region inside a canyon; Cache la Poudre supplies Fort Collins and the plain | Region data note |
 | Tagline | `"Build for fusion."` (owner, 2026-11-16) | Owner decision |
 | Look | Light only (`Brand v5`, decision 69). Phoenix crest (decision 72, replacing two-walls mark); `"the place of stars"` added; Fusion Canyon uses Alpenglow (`#FF9B5A`, `#9A4901`) on Navy (`#001970`) | [Brand guide](https://colorado-startups.github.io/brand/) |
 | Fantasy | Plasma phoenix from the crest's ring of fire; the Poudre Gate at the canyon mouth | Brand v5 |
 | Relation | Joint Colorado Startups and Colorado Compute corridor; one of six regions; sister corridor Photon Mountain, about 50 miles south on I-25 | [Colorado Startups](https://coloradostartups.org/regions/fusion-canyon/) |
-| Directory | Organizations inside the corridor, on a fusion supply chain link, or in regional energy | [`site/src/lib/orgs.ts`](../site/src/lib/orgs.ts) |
+| Directory | Organizations inside the corridor, on a fusion supply chain link, or in regional energy | [`sites/fusion-canyon/pack/anchors.json`](https://github.com/Colorado-Startups/website/blob/main/sites/fusion-canyon/pack/anchors.json) |
 
 ## Routes (`7` pages)
 
@@ -42,11 +42,7 @@ flowchart LR
 |---|---|
 | [`02_substance/sources_2026-09-22.md`](../02_substance/sources_2026-09-22.md) | Canonical verified fact table with primary URLs |
 | [`03_deliverables/map/fusion_canyon_corridor.geojson`](../03_deliverables/map/fusion_canyon_corridor.geojson) | `98 sq mi` `8`-road polygon and `13` corridor point sites |
-| [`data/cs-regions.json`](../data/cs-regions.json) | Synced snapshot from `coloradostartups.org/data/regions.json` |
-| [`site/src/lib/facts.ts`](../site/src/lib/facts.ts) | Typed `FACTS`, `TIMELINE`, `SUPPLY_CHAIN`, `HONESTY_RULES`, `FOUR_QUESTIONS` |
-| [`site/src/lib/orgs.ts`](../site/src/lib/orgs.ts), [`regions.ts`](../site/src/lib/regions.ts), [`map.ts`](../site/src/lib/map.ts) | Directory orgs, 6-region leaderboard metrics, corridor map loader |
-| [`site/src/lib/data.ts`](../site/src/lib/data.ts), [`twins.ts`](../site/src/lib/twins.ts), [`ai.ts`](../site/src/lib/ai.ts) | `/data/*` endpoints, Markdown twins, AI client configuration |
-| [`site/src/mcp/server.ts`](../site/src/mcp/server.ts) | Read-only MCP endpoint at `/mcp` |
+| [`region/` & `sites/fusion-canyon/`](https://github.com/Colorado-Startups/website/tree/main/sites/fusion-canyon) | Live Astro 7 build, anchors pack, Markdown twins, and `/mcp` Worker in `Colorado-Startups/website` |
 
 ## Honesty rules
 
@@ -63,10 +59,10 @@ flowchart LR
 
 | Area | Specification |
 |---|---|
-| Framework & host | Astro 7 static build in [`site/`](../site/) on Cloudflare Workers Static Assets (`$0` Free plan) |
-| Worker routes | `/mcp` (Streamable HTTP MCP) and `/media/*` (byte-range `.mp4`/`.webm` video loops) |
-| Map engine | MapLibre GL JS loaded on interaction |
-| Verification | Git Crafter Quality/Process dashboards, Vitest (`npm test`), and Lighthouse mobile checks |
+| Framework & host | Shared `@cs/region` Astro build in `Colorado-Startups/website` on Cloudflare Workers (`$0` Free plan) |
+| Worker routes | `/mcp` (Streamable HTTP MCP) served from `fusion-canyon-site` Worker |
+| Map engine | MapLibre GL JS (3D terrain & extruded buildings) loaded on interaction |
+| Verification | `tools/voice_lint.py`, GeoJSON schema validation, and `Colorado-Startups/website` contract suite |
 
 <details><summary>The four AI benchmark questions</summary>
 
