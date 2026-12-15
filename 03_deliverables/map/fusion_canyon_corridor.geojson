@@ -273,7 +273,7 @@
     "category": "Operating",
     "town": "Fort Collins",
     "note": "Colorado State University clean-energy, engine, smart-grid, and industrial decarbonization research campus in north Fort Collins.",
-    "source_url": "https://energy.colostate.edu/",
+    "source_url": "https://www.engr.colostate.edu/laboratories/srl/contact/",
     "address": "430 N College Avenue, Fort Collins, CO 80524",
     "coord_source": "census_geocoder",
     "coord_detail": "Matched 430 N COLLEGE AVE, FORT COLLINS, CO, 80524 (TIGER line 657742156, right side); street interpolation"
@@ -312,8 +312,8 @@
     "name": "Hach Company",
     "category": "Operating",
     "town": "Loveland",
-    "note": "Loveland instrumentation manufacturer producing optical turbidity, spectrophotometric, and luminescent dissolved-oxygen water sensors.",
-    "source_url": "https://www.hach.com/about-us",
+    "note": "Loveland headquarters producing analytical instrumentation, spectrophotometers, and water-quality sensors at 5600 Lindbergh Drive.",
+    "source_url": "https://cdn.hach.com/7FYZVWYB/at/28qpq6kpfcwwmwbrrqw497c8/CertificateofRegistration9001_2008.pdf",
     "address": "5600 Lindbergh Drive, Loveland, CO 80538",
     "coord_source": "census_geocoder",
     "coord_detail": "Matched 5600 LINDBERGH DR, LOVELAND, CO, 80538 (TIGER line 640625195, left side); street interpolation"
@@ -332,8 +332,8 @@
     "name": "Kodak Alaris, Windsor plant",
     "category": "Operating",
     "town": "Windsor",
-    "note": "Active Windsor manufacturing complex on the Eastman Park campus producing thermal and silver-halide photo-imaging media kits.",
-    "source_url": "https://www.kodakalaris.com/en/about-us",
+    "note": "Active Windsor manufacturing complex on Eastman Park Drive producing thermal media and Kodak Moments photo-kiosk media kits.",
+    "source_url": "https://corporate.kodakalaris.com/getmedia/3d932cd2-af82-4f7a-b2ee-5411312d9041/14001-Certificate-EMS-39693-2024.pdf",
     "address": "9952 Eastman Park Drive, Windsor, CO 80550",
     "coord_source": "census_geocoder",
     "coord_detail": "Matched 9952 EASTMAN PARK DR, WINDSOR, CO, 80550 (TIGER line 188735156, right side); street interpolation"
@@ -352,17 +352,17 @@
     "name": "University of Northern Colorado, Ross Hall",
     "category": "Context",
     "town": "Greeley",
-    "note": "UNC Department of Physics and Astronomy in Ross Hall training Northern Colorado optics, instrumentation, and engineering-physics undergraduates.",
-    "source_url": "https://www.unco.edu/nhs/physics-astronomy/",
-    "address": "501 20th Street, Greeley, CO 80631",
+    "note": "UNC West Campus science building at 11th Ave and 22nd St housing physics, astronomy, optics, and instrumentation labs.",
+    "source_url": "https://www.unco.edu/map/",
+    "address": "2201 11th Avenue, Greeley, CO 80631 (Ross Hall / West Campus corner)",
     "coord_source": "census_geocoder",
-    "coord_detail": "Matched 501 20TH ST, GREELEY, CO, 80631 (TIGER line 188677873, right side); street interpolation"
+    "coord_detail": "Matched 2201 11TH AVE, GREELEY, CO, 80631 (TIGER line 188677669, right side); street interpolation adjacent to Ross Hall"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -104.68485,
-     40.40609
+     -104.69703,
+     40.40277
     ]
    }
   },
