@@ -11,30 +11,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  color-scheme: light;
+  color-scheme: only light;
   --ground:#E7EBEF; --surface:#FFFFFF; --surface-2:#F2F5F8; --edge:#CFD7E0;
   --text:#0C141C; --dim:#4F5C6B; --faint:#7A8794; --plasma:#0A6A71; --rim:#A2521F;
   --c-operating:#0A6A71; --c-opening:#A2521F; --c-changing:#8A6400; --c-landform:#3E82AC; --c-context:#5D6B7A;
   --shadow:0 6px 24px rgba(12,20,28,.14);
-  --ink:#0C141C;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --ground:#080D14; --surface:#101923; --surface-2:#16212D; --edge:#25313E;
-    --text:#EAF0F6; --dim:#94A3B2; --faint:#657585; --plasma:#5CE1E6; --rim:#DE7F44;
-    --c-operating:#5CE1E6; --c-opening:#DE7F44; --c-changing:#F2B33D; --c-landform:#6FB4DD; --c-context:#94A3B2;
-    --shadow:0 6px 24px rgba(0,0,0,.45);
-    --ink:#080D14;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --ground:#080D14; --surface:#101923; --surface-2:#16212D; --edge:#25313E;
-  --text:#EAF0F6; --dim:#94A3B2; --faint:#657585; --plasma:#5CE1E6; --rim:#DE7F44;
-  --c-operating:#5CE1E6; --c-opening:#DE7F44; --c-changing:#F2B33D; --c-landform:#6FB4DD; --c-context:#94A3B2;
-  --shadow:0 6px 24px rgba(0,0,0,.45);
-  --ink:#080D14;
+  --ink:#001970;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -157,13 +139,9 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
     { id: 'Landform',         key: '--c-landform' },
     { id: 'Context',          key: '--c-context' },
   ];
-  const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron', dark: 'https://tiles.openfreemap.org/styles/dark' };
+  const STYLES = { light: 'https://tiles.openfreemap.org/styles/positron' };
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const scheme = () => {
-    const t = document.documentElement.dataset.theme;
-    if (t === 'dark' || t === 'light') return t;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
+  const scheme = () => 'light';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const move = (opts, kind) => calm.matches ? map.jumpTo(opts) : map[kind](opts);
   const status = document.getElementById('status');
@@ -207,10 +185,10 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
     map.addSource('dem', dem);
     map.addSource('dem-terrain', dem);
     map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem', paint: {
-      'hillshade-exaggeration': scheme0 === 'dark' ? 0.7 : 0.35,
-      'hillshade-shadow-color': scheme0 === 'dark' ? '#000000' : '#5b6672',
-      'hillshade-highlight-color': scheme0 === 'dark' ? '#4a6278' : '#ffffff',
-      'hillshade-accent-color': scheme0 === 'dark' ? '#000000' : '#5b6672' } }, before);
+      'hillshade-exaggeration': 0.35,
+      'hillshade-shadow-color': '#5b6672',
+      'hillshade-highlight-color': '#ffffff',
+      'hillshade-accent-color': '#001970' } }, before);
     map.addSource('fc', { type: 'geojson', data, attribution: 'Fusion Canyon data: CC0' });
     // The boundary sits under the basemap's place names: fill, glow, dark casing, then the line.
     const poly = ['==', ['geometry-type'], 'Polygon'];
@@ -332,10 +310,6 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
     else { map.setTerrain(null); move({ pitch: 0, bearing: 0, duration: 700 }, 'easeTo'); }
   });
   document.getElementById('btn-fit').addEventListener('click', fitAll);
-
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    const s = scheme(); if (s === scheme0) return; scheme0 = s; map.setStyle(STYLES[s], { diff: false });
-  });
 
   fetch('fusion_canyon_corridor.geojson')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
