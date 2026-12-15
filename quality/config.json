@@ -43,7 +43,7 @@
   ]
  ],
  "packs": [
-  "SoulCraft-Org/tekton@632c4b34ecfe94f2b87ac5df0b229e452c2774de",
-  "SoulCraft-Org/pylon@08b4e0aa8f5c3e56e15fd8d118c9bae523b59716"
+  "SoulCraft-Org/tekton@69a6bd598b206e2697e3dadc7db46204378eb775",
+  "SoulCraft-Org/pylon@1a61a98297af903cf56d17d90303020cfcf60705"
  ]
 }
