@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "name": "Fusion Canyon corridor",
  "license": "CC0-1.0",
- "sources_checked": "2026-12-11",
+ "sources_checked": "2026-12-15",
  "note": "Coordinates from the US Census Geocoder and TIGERweb, USGS (GNIS and NWIS) and EIA, never from OpenStreetMap.",
  "features": [
   {
@@ -263,6 +263,106 @@
     "coordinates": [
      -105.09798,
      40.38057
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "CSU Powerhouse Energy Campus",
+    "category": "Operating",
+    "town": "Fort Collins",
+    "note": "Colorado State University clean-energy, engine, smart-grid, and industrial decarbonization research campus in north Fort Collins.",
+    "source_url": "https://energy.colostate.edu/",
+    "address": "430 N College Avenue, Fort Collins, CO 80524",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 430 N COLLEGE AVE, FORT COLLINS, CO, 80524 (TIGER line 657742156, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.07658,
+     40.59321
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Czero, Inc.",
+    "category": "Operating",
+    "town": "Fort Collins",
+    "note": "Fort Collins R&D engineering firm building electro-mechanical, thermal, fluid, and clean-energy hardware prototypes.",
+    "source_url": "https://czero-solutions.com/",
+    "address": "1306 Blue Spruce Drive, Fort Collins, CO 80524",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 1306 BLUE SPRUCE DR, FORT COLLINS, CO, 80524 (TIGER line 188489964, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0717,
+     40.60526
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Hach Company",
+    "category": "Operating",
+    "town": "Loveland",
+    "note": "Loveland instrumentation manufacturer producing optical turbidity, spectrophotometric, and luminescent dissolved-oxygen water sensors.",
+    "source_url": "https://www.hach.com/about-us",
+    "address": "5600 Lindbergh Drive, Loveland, CO 80538",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 5600 LINDBERGH DR, LOVELAND, CO, 80538 (TIGER line 640625195, left side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.00134,
+     40.44533
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Kodak Alaris, Windsor plant",
+    "category": "Operating",
+    "town": "Windsor",
+    "note": "Active Windsor manufacturing complex on the Eastman Park campus producing thermal and silver-halide photo-imaging media kits.",
+    "source_url": "https://www.kodakalaris.com/en/about-us",
+    "address": "9952 Eastman Park Drive, Windsor, CO 80550",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 9952 EASTMAN PARK DR, WINDSOR, CO, 80550 (TIGER line 188735156, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.88827,
+     40.46511
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "University of Northern Colorado, Ross Hall",
+    "category": "Context",
+    "town": "Greeley",
+    "note": "UNC Department of Physics and Astronomy in Ross Hall training Northern Colorado optics, instrumentation, and engineering-physics undergraduates.",
+    "source_url": "https://www.unco.edu/nhs/physics-astronomy/",
+    "address": "501 20th Street, Greeley, CO 80631",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 501 20TH ST, GREELEY, CO, 80631 (TIGER line 188677873, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.68485,
+     40.40609
     ]
    }
   },
