@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "name": "Fusion Canyon corridor",
  "license": "CC0-1.0",
- "sources_checked": "2026-12-11",
+ "sources_checked": "2026-12-15",
  "note": "Coordinates from the US Census Geocoder and TIGERweb, USGS (GNIS and NWIS) and EIA, never from OpenStreetMap.",
  "features": [
   {
@@ -263,6 +263,106 @@
     "coordinates": [
      -105.09798,
      40.38057
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "CSU Powerhouse Energy Campus",
+    "category": "Operating",
+    "town": "Fort Collins",
+    "note": "Colorado State University clean-energy, engine, smart-grid, and industrial decarbonization research campus in north Fort Collins.",
+    "source_url": "https://www.engr.colostate.edu/laboratories/srl/contact/",
+    "address": "430 N College Avenue, Fort Collins, CO 80524",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 430 N COLLEGE AVE, FORT COLLINS, CO, 80524 (TIGER line 657742156, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.07658,
+     40.59321
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Czero, Inc.",
+    "category": "Operating",
+    "town": "Fort Collins",
+    "note": "Fort Collins R&D engineering firm building electro-mechanical, thermal, fluid, and clean-energy hardware prototypes.",
+    "source_url": "https://czero-solutions.com/",
+    "address": "1306 Blue Spruce Drive, Fort Collins, CO 80524",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 1306 BLUE SPRUCE DR, FORT COLLINS, CO, 80524 (TIGER line 188489964, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0717,
+     40.60526
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Hach Company",
+    "category": "Operating",
+    "town": "Loveland",
+    "note": "Loveland headquarters producing analytical instrumentation, spectrophotometers, and water-quality sensors at 5600 Lindbergh Drive.",
+    "source_url": "https://cdn.hach.com/7FYZVWYB/at/28qpq6kpfcwwmwbrrqw497c8/CertificateofRegistration9001_2008.pdf",
+    "address": "5600 Lindbergh Drive, Loveland, CO 80538",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 5600 LINDBERGH DR, LOVELAND, CO, 80538 (TIGER line 640625195, left side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.00134,
+     40.44533
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Kodak Alaris, Windsor plant",
+    "category": "Operating",
+    "town": "Windsor",
+    "note": "Active Windsor manufacturing complex on Eastman Park Drive producing thermal media and Kodak Moments photo-kiosk media kits.",
+    "source_url": "https://corporate.kodakalaris.com/getmedia/3d932cd2-af82-4f7a-b2ee-5411312d9041/14001-Certificate-EMS-39693-2024.pdf",
+    "address": "9952 Eastman Park Drive, Windsor, CO 80550",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 9952 EASTMAN PARK DR, WINDSOR, CO, 80550 (TIGER line 188735156, right side); street interpolation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.88827,
+     40.46511
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "University of Northern Colorado, Ross Hall",
+    "category": "Context",
+    "town": "Greeley",
+    "note": "UNC West Campus science building at 11th Ave and 22nd St housing physics, astronomy, optics, and instrumentation labs.",
+    "source_url": "https://www.unco.edu/map/",
+    "address": "2201 11th Avenue, Greeley, CO 80631 (Ross Hall / West Campus corner)",
+    "coord_source": "census_geocoder",
+    "coord_detail": "Matched 2201 11TH AVE, GREELEY, CO, 80631 (TIGER line 188677669, right side); street interpolation adjacent to Ross Hall"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.69703,
+     40.40277
     ]
    }
   },
