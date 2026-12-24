@@ -29,6 +29,7 @@ flowchart LR
 
 | Date | Milestone | Reference |
 |---|---|---|
+| 2026-12-24 | Hero Agents rename rollout, `brand@v5.10.0` crest pin (Decision 147), and live `@cs/region` deploy on `fusioncanyon.co` | [Brand Decision 147](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) |
 | 2026-12-11 | Visual docs consolidation and obsolete draft cleanup | [PR #47](https://github.com/Colorado-Startups/fusion-canyon/pull/47) |
 | 2026-12-11 | `98 sq mi` `8`-road Greeley boundary expansion (`website#254`) | [PR #46](https://github.com/Colorado-Startups/fusion-canyon/pull/46) |
 | 2026-12-10 | Daily `sync-cs-data` check and live `fusioncanyon.co` launch | [PR #42](https://github.com/Colorado-Startups/fusion-canyon/pull/42), [PR #43](https://github.com/Colorado-Startups/fusion-canyon/pull/43) |

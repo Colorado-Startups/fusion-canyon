@@ -1,10 +1,12 @@
 # Fusion Canyon
 
+<img src="https://raw.githubusercontent.com/Colorado-Startups/brand/v5.10.0/dist/crests/fusion-canyon-512.png" alt="Fusion Canyon crest" width="72">
+
 The Colorado Startups region for Fort Collins, Loveland, Windsor and Greeley: a laser fusion corridor in Larimer and Weld counties. Named for the canyon, built on the plain.
 
 [![Map of Fusion Canyon: the 98 sq mi loop of US-287, CO-14, I-25, CO-392, CO-257, US-34 Bus, US-85 and US-34 around Fort Collins, Loveland, Windsor and Greeley](https://coloradostartups.org/maps/fusion-canyon.svg)](https://fusioncanyon.co/map/)
 
-a [Colorado Startups](https://coloradostartups.org) and Colorado Compute project · [Brand guide](https://colorado-startups.github.io/brand/)
+a [Colorado Startups](https://coloradostartups.org) and Colorado Compute project · [Brand guide (`v5.10.0`)](https://colorado-startups.github.io/brand/)
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#FFF2E8","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
@@ -28,6 +30,7 @@ flowchart LR
 | Region Games feed | Live 6-region activity leaderboard and metrics | [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Sister corridor | Photon Mountain, about 50 miles south on I-25 (one of six regions) | [`00_project_system/site_spec.md`](00_project_system/site_spec.md) |
 | Planning | [Wiki](https://github.com/Colorado-Startups/fusion-canyon/wiki) · [Project #8](https://github.com/orgs/Colorado-Startups/projects/8) · [Issues](https://github.com/Colorado-Startups/fusion-canyon/issues) · [Connector role](https://coloradostartups.org/get-involved/fusion-canyon-connector/) | Live trackers |
+| Brand & Hero Agents | Pinned to [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) (Decision 147). Colorado Startups keepers and Colympus teammates on `fusioncanyon.co` are Hero Agents powered by AI and run by Colorado Startups, with human review. | [Brand guide](https://colorado-startups.github.io/brand/) |
 
 ## Components
 

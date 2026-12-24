@@ -19,7 +19,8 @@ flowchart LR
 | Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley` (`98 sq mi`, `8` roads, expanded 2026-12-11); nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
 | Name rule | `"Named for the canyon, built on the plain."` Copy never places the region inside a canyon; Cache la Poudre supplies Fort Collins and the plain | Region data note |
 | Tagline | `"Build for fusion."` (owner, 2026-11-16) | Owner decision |
-| Look | Light only (`Brand v5`, decision 69). Phoenix crest (decision 72, replacing two-walls mark); `"the place of stars"` added; Fusion Canyon uses Alpenglow (`#FF9B5A`, `#9A4901`) on Navy (`#001970`) | [Brand guide](https://colorado-startups.github.io/brand/) |
+| Look | Light only (`Brand v5.10.0`, decision 69). Phoenix crest (decision 72, replacing two-walls mark); `"the place of stars"` added; Fusion Canyon uses Alpenglow (`#FF9B5A`, `#9A4901`) on Navy (`#001970`) | [Brand guide](https://colorado-startups.github.io/brand/) |
+| Hero Agents | Keepers and Colympus teammates on `fusioncanyon.co` (nav, footer, search, community, quests) are Hero Agents powered by AI and run by Colorado Startups. They can make mistakes, and people review their work. | Brand Decision 147 (`v5.10.0`) |
 | Fantasy | Plasma phoenix from the crest's ring of fire; the Poudre Gate at the canyon mouth | Brand v5 |
 | Relation | Joint Colorado Startups and Colorado Compute corridor; one of six regions; sister corridor Photon Mountain, about 50 miles south on I-25 | [Colorado Startups](https://coloradostartups.org/regions/fusion-canyon/) |
 | Directory | Organizations inside the corridor, on a fusion supply chain link, or in regional energy | [`sites/fusion-canyon/pack/anchors.json`](https://github.com/Colorado-Startups/website/blob/main/sites/fusion-canyon/pack/anchors.json) |
