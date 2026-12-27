@@ -47,6 +47,7 @@ flowchart LR
 | Link | Purpose |
 |---|---|
 | [`https://fusioncanyon.co`](https://fusioncanyon.co) | Live corridor site: operating lasers, opening milestones, grid horizon, and `/mcp` |
+| [`Colorado-Startups/fusion-reactor`](https://github.com/Colorado-Startups/fusion-reactor) | **Community joint project (Fusion Reactor):** open-source clean fusion reactor blueprints across Open Lab / Micro, Modular Block, and Utility Plant ([3D explorer](https://colorado-startups.github.io/fusion-reactor/), [Project #66](https://github.com/orgs/Colorado-Startups/projects/66)) |
 | [Corridor map](https://colorado-startups.github.io/fusion-canyon/map/) | Interactive `13`-site map and `98 sq mi` loop with primary sources |
 | [`02_substance/sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) | Sourced fact table behind every number on the site |
 | [Fusion Canyon Connector](https://coloradostartups.org/get-involved/fusion-canyon-connector/) | Volunteer connector role on Colorado Startups |
