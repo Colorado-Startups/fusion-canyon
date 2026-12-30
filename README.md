@@ -39,7 +39,7 @@ flowchart LR
 | [`02_substance/`](02_substance/), [`website/sites/plasma-prairie`](https://github.com/Colorado-Startups/website/tree/main/sites/plasma-prairie) | Verified source facts and live shared `@cs/region` runtime | `ci / ci-ok` |
 | [`00_project_system/`](00_project_system/) | Site spec, honesty rules, and tracker links | [`site_spec.md`](00_project_system/site_spec.md), [`tasks.md`](00_project_system/tasks.md) |
 | [`02_substance/`](02_substance/) | Verified source record with primary links | [`sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) |
-| [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON boundary and `13`-site corridor map | [`fusion_canyon_corridor.geojson`](03_deliverables/map/fusion_canyon_corridor.geojson) |
+| [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON boundary and `13`-site corridor map | [`plasma_prairie_corridor.geojson`](03_deliverables/map/plasma_prairie_corridor.geojson) |
 | [`quality/`](quality/), [`tools/`](tools/) | GitHub Pages Quality dashboard and voice lint | `python3 -I tools/voice_lint.py` |
 
 ## Start here
@@ -81,4 +81,4 @@ Third-party material keeps its own terms.
 | Linked pages and external names | [`02_substance/`](02_substance/), [`03_deliverables/map/`](03_deliverables/map/) | Owned by respective publishers; CC0 covers only our table and compilation |
 | Git Crafter files (`quality/`, `.github/`, `tools/voice_lint.py`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`). | listed | [Apache-2.0](https://github.com/SoulCraft-Org/git-crafter/blob/main/LICENSE) from SoulCraft-Org/git-crafter. |
 | Brand media (`dist/social/plasma-prairie.jpg`, `fortcollins.jpg`, `dist/regions/plasma-prairie.jpg`, `fusion.{mp4,webm}`). | [`Colorado-Startups/website`](https://github.com/Colorado-Startups/website) + `Colorado-Startups/brand` | Photo derivatives use Charles Willgren ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)). Crests and seal are CC0 1.0. |
-| Map data, fonts, and tiles (`fusion_canyon_corridor.geojson`). | [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON is CC0 1.0 (US Census, USGS GNIS, EIA). Basemap loads OpenFreeMap (OpenMapTiles, OSM ODbL), Mapterhorn, MapLibre GL, and Google Fonts (`Archivo`, `DM Mono`, SIL OFL 1.1). |
+| Map data, fonts, and tiles (`plasma_prairie_corridor.geojson`). | [`03_deliverables/map/`](03_deliverables/map/) | GeoJSON is CC0 1.0 (US Census, USGS GNIS, EIA). Basemap loads OpenFreeMap (OpenMapTiles, OSM ODbL), Mapterhorn, MapLibre GL, and Google Fonts (`Archivo`, `DM Mono`, SIL OFL 1.1). |

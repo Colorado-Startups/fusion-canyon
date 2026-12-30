@@ -30,6 +30,7 @@ flowchart LR
 | Date | Milestone | Reference |
 |---|---|---|
 | 2026-12-27 | Linked community joint project [`Colorado-Startups/fusion-reactor`](https://github.com/Colorado-Startups/fusion-reactor) ([3D explorer](https://colorado-startups.github.io/fusion-reactor/), [Project #66](https://github.com/orgs/Colorado-Startups/projects/66)) | Cross-link PR |
+| 2026-12-30 | Renamed `plasma_prairie_corridor.geojson` (`#67`), added Bastion `wiki.yml` mirror, and synced `wiki/` to `plasma-prairie.coloradostartups.org` and Brand `v6.1.0` | [PR #70](https://github.com/Colorado-Startups/plasma-prairie/pull/70), [Issue #67](https://github.com/Colorado-Startups/plasma-prairie/issues/67) |
 | 2026-12-29 | Decision 152 migration to Plasma Prairie (`plasma-prairie.coloradostartups.org`), Brand `v6.1.0` citations, and Quality/Pages alignment | [Brand Decision 152](https://github.com/Colorado-Startups/brand/blob/main/decisions.md) |
 | 2026-12-24 | Hero Agents rename rollout, `brand@v5.10.0` crest pin (Decision 147), and live `@cs/region` deploy on `fusioncanyon.co` | [Brand Decision 147](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) |
 | 2026-12-11 | Visual docs consolidation and obsolete draft cleanup | [PR #47](https://github.com/Colorado-Startups/plasma-prairie/pull/47) |
