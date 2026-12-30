@@ -17,10 +17,10 @@ flowchart LR
 | Topic | Decision | Source |
 |---|---|---|
 | Cities | Core: `Fort Collins`, `Loveland`, `Windsor`, `Greeley` (`98 sq mi`, `8` roads, expanded 2026-12-11); nearby: `Timnath`, `Wellington`, `Berthoud`, `Johnstown`, `Evans`, `Estes Park` | [`coloradostartups.org/data/regions.json`](https://coloradostartups.org/data/regions.json) |
-| Name rule | `"Named for the Front Range shortgrass prairie and plasma/fusion energy (Brand Decision 152)."` Copy never places the region inside a canyon; Cache la Poudre supplies Fort Collins and the plain | Region data note |
+| Name rule | `"Named for the Front Range shortgrass prairie and plasma/fusion energy (Brand Decision 152)."` Cache la Poudre supplies Fort Collins and the plain | Region data note |
 | Tagline | `"Build for fusion."` (owner, 2026-11-16) | Owner decision |
 | Look | Light only (`Brand v6.1.0`, decisions 69, 152, and 153). Phoenix crest (decision 72, replacing two-walls mark); `"the place of stars"` added; Plasma Prairie uses Alpenglow (`#FF9B5A`, `#9A4901`) on Navy (`#001970`) | [Brand guide](https://colorado-startups.github.io/brand/) |
-| Hero Agents | Keepers and Colympus teammates on `plasma-prairie.coloradostartups.org` (nav, footer, search, community, quests) are Hero Agents powered by AI and run by Colorado Startups. They can make mistakes, and people review their work. | Brand Decisions 147, 152, and 153 (`v6.1.0`) |
+| Hero Agents | Keepers and Colympus teammates on `plasma-prairie.coloradostartups.org` (nav, footer, search, community, quests) are Hero Agents powered by AI and run by Colorado Startups. They can make mistakes, and people review their work. | Brand Decisions 147 and 152 (`v6.1.0`) |
 | Fantasy | Plasma phoenix from the crest's ring of fire | Brand v6.1.0 |
 | Relation | Joint Colorado Startups and Colorado Compute corridor; one of seven regions; sister corridor Photon Mountain, about 50 miles south on I-25 | [Colorado Startups](https://coloradostartups.org/regions/plasma-prairie/) |
 | Directory | Organizations inside the corridor, on a fusion supply chain link, or in regional energy | [`sites/plasma-prairie/pack/anchors.json`](https://github.com/Colorado-Startups/website/blob/main/sites/plasma-prairie/pack/anchors.json) |

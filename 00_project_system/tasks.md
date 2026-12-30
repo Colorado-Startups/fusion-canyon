@@ -34,6 +34,6 @@ flowchart LR
 | 2026-12-24 | Hero Agents rename rollout, `brand@v5.10.0` crest pin (Decision 147), and live `@cs/region` deploy on `fusioncanyon.co` | [Brand Decision 147](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0) |
 | 2026-12-11 | Visual docs consolidation and obsolete draft cleanup | [PR #47](https://github.com/Colorado-Startups/plasma-prairie/pull/47) |
 | 2026-12-11 | `98 sq mi` `8`-road Greeley boundary expansion (`website#254`) | [PR #46](https://github.com/Colorado-Startups/plasma-prairie/pull/46) |
-| 2026-12-10 | Daily `sync-cs-data` check and live `plasma-prairie.coloradostartups.org` launch | [PR #42](https://github.com/Colorado-Startups/plasma-prairie/pull/42), [PR #43](https://github.com/Colorado-Startups/plasma-prairie/pull/43) |
+| 2026-12-10 | Daily `sync-cs-data` check and live `fusioncanyon.co` launch | [PR #42](https://github.com/Colorado-Startups/plasma-prairie/pull/42), [PR #43](https://github.com/Colorado-Startups/plasma-prairie/pull/43) |
 | 2026-11-16 | Spec ([`site_spec.md`](site_spec.md)), Phoenix crest, tagline, and initial boundary | [#13](https://github.com/Colorado-Startups/plasma-prairie/pull/13), [#15](https://github.com/Colorado-Startups/plasma-prairie/issues/15) |
 | 2026-11-12 | FC-1 public repository, source record, and fact gate | [#4](https://github.com/Colorado-Startups/plasma-prairie/issues/4), [#10](https://github.com/Colorado-Startups/plasma-prairie/issues/10) |
