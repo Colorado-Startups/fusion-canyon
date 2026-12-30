@@ -42,7 +42,7 @@ flowchart LR
 | File | Holds |
 |---|---|
 | [`02_substance/sources_2026-09-22.md`](../02_substance/sources_2026-09-22.md) | Canonical verified fact table with primary URLs |
-| [`03_deliverables/map/fusion_canyon_corridor.geojson`](../03_deliverables/map/fusion_canyon_corridor.geojson) | `98 sq mi` `8`-road polygon and `13` corridor point sites |
+| [`03_deliverables/map/plasma_prairie_corridor.geojson`](../03_deliverables/map/plasma_prairie_corridor.geojson) | `98 sq mi` `8`-road polygon and `13` corridor point sites |
 | [`region/` & `sites/plasma-prairie/`](https://github.com/Colorado-Startups/website/tree/main/sites/plasma-prairie) | Live Astro 7 build, anchors pack, Markdown twins, and `/mcp` Worker in `Colorado-Startups/website` |
 
 ## Honesty rules

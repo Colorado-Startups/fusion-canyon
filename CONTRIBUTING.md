@@ -26,7 +26,7 @@ flowchart LR
 | Work | Target files |
 |---|---|
 | Source or correct a verified fact with a primary link | [`02_substance/sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) |
-| Add a corridor site with a `source_url` from US Census Geocoder, USGS, or the owner (never OpenStreetMap) | [`03_deliverables/map/fusion_canyon_corridor.geojson`](03_deliverables/map/fusion_canyon_corridor.geojson) |
+| Add a corridor site with a `source_url` from US Census Geocoder, USGS, or the owner (never OpenStreetMap) | [`03_deliverables/map/plasma_prairie_corridor.geojson`](03_deliverables/map/plasma_prairie_corridor.geojson) |
 | Weigh in on positioning, the tagline `"Build for fusion."`, and the mark | [Discussions, Ideas](https://github.com/Colorado-Startups/plasma-prairie/discussions/categories/ideas) |
 
 ## 2. Check locally

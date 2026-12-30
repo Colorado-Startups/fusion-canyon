@@ -89,7 +89,7 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
   </div>
   <nav aria-label="Project links">
     <a href="https://github.com/Colorado-Startups/plasma-prairie">Repo</a>
-    <a href="fusion_canyon_corridor.geojson">Data (GeoJSON, CC0)</a>
+    <a href="plasma_prairie_corridor.geojson">Data (GeoJSON, CC0)</a>
     <a href="https://github.com/Colorado-Startups/plasma-prairie/blob/main/CONTRIBUTING.md">Add a site</a>
   </nav>
 </header>
@@ -311,7 +311,7 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
   });
   document.getElementById('btn-fit').addEventListener('click', fitAll);
 
-  fetch('fusion_canyon_corridor.geojson')
+  fetch('plasma_prairie_corridor.geojson')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(json => { data = json; buildPanel(); if (styleReady) addOverlay(); map.once('idle', fitAll); })
     .catch(() => say('The site data did not load. Open the GeoJSON file from the header link.'));
