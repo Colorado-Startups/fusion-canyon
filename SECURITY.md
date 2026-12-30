@@ -2,7 +2,7 @@
 
 ## Report a vulnerability
 
-Use [Report a vulnerability](https://github.com/Colorado-Startups/fusion-canyon/security/advisories/new), GitHub's private reporting, for anything in this repo. Please do not open a public issue. A person replies.
+Use [Report a vulnerability](https://github.com/Colorado-Startups/plasma-prairie/security/advisories/new), GitHub's private reporting, for anything in this repo. Please do not open a public issue. A person replies.
 
 ## How outside changes are kept safe
 

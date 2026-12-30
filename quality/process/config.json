@@ -1,12 +1,12 @@
 {
- "comment": "Fusion Canyon's Process page config and maps file (Bastion actions/pages/action.yml; maps: pages/maps/README.md), engine v7.2.0. Seven library maps; each step reads its metric from this repo's Quality page. Contribute drops its deploy step: the Quality page has no pages tab. Triage keeps its card step: a feature is a card on the Fusion Canyon board, project 8. v7's Process tabs are build, ci and testing; the Claude tabs are on the Quality page.",
+ "comment": "Plasma Prairie's Process page config and maps file (Bastion actions/pages/action.yml; maps: pages/maps/README.md), engine v7.2.0. Seven library maps; each step reads its metric from this repo's Quality page. Contribute drops its deploy step: the Quality page has no pages tab. Triage keeps its card step: a feature is a card on the Plasma Prairie board, project 8. v7's Process tabs are build, ci and testing; the Claude tabs are on the Quality page.",
  "repos": [
-  "fusion-canyon"
+  "plasma-prairie"
  ],
  "docs": {
   "maps": "quality/process/config.json"
  },
- "repo_url": "https://github.com/Colorado-Startups/fusion-canyon/blob/main",
+ "repo_url": "https://github.com/Colorado-Startups/plasma-prairie/blob/main",
  "maps": [
   {
    "use": "delivery"
@@ -46,7 +46,7 @@
   "ci",
   "testing"
  ],
- "heading": "Fusion Canyon",
+ "heading": "Plasma Prairie",
  "collector": "Git Crafter actions/pages",
  "nav": [
   {

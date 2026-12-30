@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fusion Canyon corridor map</title>
-<meta name="description" content="The Fusion Canyon corridor in Northern Colorado: lasers, labs and power sites, each with its source. CC0 data.">
+<title>Plasma Prairie corridor map</title>
+<meta name="description" content="The Plasma Prairie corridor in Northern Colorado: lasers, labs and power sites, each with its source. CC0 data.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,24 +77,24 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
 </head>
 <body>
 <header>
-  <svg width="30" height="30" viewBox="0 0 64 64" role="img" aria-label="Fusion Canyon mark">
+  <svg width="30" height="30" viewBox="0 0 64 64" role="img" aria-label="Plasma Prairie mark">
     <path d="M1 5 L19 5 L29 59 L11 59 Z" fill="var(--rim)"></path>
     <path d="M63 5 L45 5 L35 59 L53 59 Z" fill="var(--rim)"></path>
     <circle cx="32" cy="47" r="13" fill="var(--plasma)" opacity=".18"></circle>
     <circle cx="32" cy="47" r="7" fill="var(--plasma)"></circle>
   </svg>
   <div>
-    <h1>Fusion Canyon corridor</h1>
+    <h1>Plasma Prairie corridor</h1>
     <div class="sub">Northern Colorado &middot; concept draft</div>
   </div>
   <nav aria-label="Project links">
-    <a href="https://github.com/Colorado-Startups/fusion-canyon">Repo</a>
+    <a href="https://github.com/Colorado-Startups/plasma-prairie">Repo</a>
     <a href="fusion_canyon_corridor.geojson">Data (GeoJSON, CC0)</a>
-    <a href="https://github.com/Colorado-Startups/fusion-canyon/blob/main/CONTRIBUTING.md">Add a site</a>
+    <a href="https://github.com/Colorado-Startups/plasma-prairie/blob/main/CONTRIBUTING.md">Add a site</a>
   </nav>
 </header>
 <main>
-  <div id="map" role="region" aria-label="Interactive map of the Fusion Canyon corridor. The site list beside it holds the same information."></div>
+  <div id="map" role="region" aria-label="Interactive map of the Plasma Prairie corridor. The site list beside it holds the same information."></div>
   <div id="status" hidden></div>
   <aside aria-label="Map key and site list">
     <div class="block">
@@ -107,8 +107,8 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
     <div class="block" aria-labelledby="line-h">
       <p class="eyebrow" id="line-h">The line</p>
       <ul class="roads" aria-label="Roads that close the loop"><li>US-287</li><li>CO-14</li><li>I-25</li><li>CO-392</li><li>CO-257</li><li>US-34 Bus</li><li>US-85</li><li>US-34</li></ul>
-      <div class="bars" role="img" aria-label="Fusion Canyon's loop is 98 square miles, 1.03 times Silicon Valley's 95 square mile loop">
-        <span>Fusion Canyon</span><span class="bar" style="width:100%"></span><span class="v">98 sq mi</span>
+      <div class="bars" role="img" aria-label="Plasma Prairie's loop is 98 square miles, 1.03 times Silicon Valley's 95 square mile loop">
+        <span>Plasma Prairie</span><span class="bar" style="width:100%"></span><span class="v">98 sq mi</span>
         <span>Silicon Valley</span><span class="bar sv" style="width:97%"></span><span class="v">95 sq mi</span>
       </div>
       <p class="note">1.03 times Silicon Valley's US-101 and I-280 loop. Both measured from Census road lines, 2026-12-11: <a href="https://github.com/Colorado-Startups/website/blob/f5a4ae8adc9c444815f4f02f73c0168250962d3d/data/geo/README.md">method</a>.</p>
@@ -189,7 +189,7 @@ aside{width:340px;max-width:100%;background:var(--surface);border-left:1px solid
       'hillshade-shadow-color': '#5b6672',
       'hillshade-highlight-color': '#ffffff',
       'hillshade-accent-color': '#001970' } }, before);
-    map.addSource('fc', { type: 'geojson', data, attribution: 'Fusion Canyon data: CC0' });
+    map.addSource('fc', { type: 'geojson', data, attribution: 'Plasma Prairie data: CC0' });
     // The boundary sits under the basemap's place names: fill, glow, dark casing, then the line.
     const poly = ['==', ['geometry-type'], 'Polygon'];
     const round = { 'line-join': 'round', 'line-cap': 'round' };

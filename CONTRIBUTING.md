@@ -16,10 +16,10 @@ flowchart LR
 
 | Need | Action |
 |---|---|
-| Propose a feature or idea | Open a [Discussion in Ideas](https://github.com/Colorado-Startups/fusion-canyon/discussions/categories/ideas) |
+| Propose a feature or idea | Open a [Discussion in Ideas](https://github.com/Colorado-Startups/plasma-prairie/discussions/categories/ideas) |
 | Report a wrong fact or bug | Open an issue with the bug form |
 | Report a security vulnerability | Use [`SECURITY.md`](SECURITY.md); never a public issue |
-| Pick up an open fix | Browse [`good first issue`](https://github.com/Colorado-Startups/fusion-canyon/labels/good%20first%20issue) or [Issues](https://github.com/Colorado-Startups/fusion-canyon/issues) |
+| Pick up an open fix | Browse [`good first issue`](https://github.com/Colorado-Startups/plasma-prairie/labels/good%20first%20issue) or [Issues](https://github.com/Colorado-Startups/plasma-prairie/issues) |
 
 ## What helps most
 
@@ -27,13 +27,13 @@ flowchart LR
 |---|---|
 | Source or correct a verified fact with a primary link | [`02_substance/sources_2026-09-22.md`](02_substance/sources_2026-09-22.md) |
 | Add a corridor site with a `source_url` from US Census Geocoder, USGS, or the owner (never OpenStreetMap) | [`03_deliverables/map/fusion_canyon_corridor.geojson`](03_deliverables/map/fusion_canyon_corridor.geojson) |
-| Weigh in on positioning, the tagline `"Build for fusion."`, and the mark | [Discussions, Ideas](https://github.com/Colorado-Startups/fusion-canyon/discussions/categories/ideas) |
+| Weigh in on positioning, the tagline `"Build for fusion."`, and the mark | [Discussions, Ideas](https://github.com/Colorado-Startups/plasma-prairie/discussions/categories/ideas) |
 
 ## 2. Check locally
 
 ```bash
-git clone https://github.com/<you>/fusion-canyon
-cd fusion-canyon
+git clone https://github.com/<you>/plasma-prairie
+cd plasma-prairie
 python3 -I tools/voice_lint.py $(git ls-files '*.md')
 ```
 
