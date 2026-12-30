@@ -2,7 +2,7 @@ name: pages
 
 # Bastion's pages for this repo (SoulCraft-Org/bastion templates/ci/README.md, v7.2.0): the Process page and the
 # Quality, Speed and Consumption page, built by Bastion's actions/pages and published to GitHub Pages at
-# https://colorado-startups.github.io/fusion-canyon/, with the corridor map at /map/. Dependabot bumps the pin with
+# https://colorado-startups.github.io/plasma-prairie/, with the corridor map at /map/. Dependabot bumps the pin with
 # ci.yml's. A pull request builds the pages and runs the docs.unmapped gate, so its trigger lists the doc globs; only
 # a push to main publishes.
 on:

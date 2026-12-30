@@ -1,10 +1,10 @@
-# Fusion Canyon
+# Plasma Prairie
 
 Instructions for every coding agent in this repo. OpenCode reads this file, and Claude Code reads it through `CLAUDE.md` ([OpenCode rules](https://opencode.ai/docs/rules), [Claude Code memory](https://code.claude.com/docs/en/memory), read 2026-11-11).
 
 | Topic | Rule |
 | --- | --- |
-| What this repo is | Fusion Canyon, a laser fusion region in Northern Colorado: sources, substance, and vision deliverables (`fusioncanyon.co` builds from `Colorado-Startups/website`) |
+| What this repo is | Plasma Prairie, a laser fusion region in Northern Colorado: sources, substance, and vision deliverables (`plasma-prairie.coloradostartups.org` builds from `Colorado-Startups/website`) |
 | Build and test | None. CI runs `tools/voice_lint.py` on Markdown |
 | Facts | Every figure has a source row in `02_substance/`, or says it is arithmetic or approximate |
 | Shipping | Branch, commit, push the branch and open a pull request. Never push to `main` |
